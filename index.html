@@ -327,7 +327,7 @@ html[lang=zh-Hant] .send{font-style:normal;font-size:17px;letter-spacing:.3em}
   <h2><span class="en">Kindly reply</span><span class="zh">敬請回覆</span></h2>
   <p class="by"><span class="en">by the twenty-fourth of April</span><span class="zh">請於 2027 年 4 月 24 日前回覆</span></p>
 
-  <form id="form" name="rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+  <form id="form" name="rsvp" method="POST">
     <input type="hidden" name="form-name" value="rsvp">
     <p class="hide"><label>Leave empty <input name="bot-field"></label></p>
     <div class="f"><label for="name"><span class="en">Your name</span><span class="zh">姓名</span></label>
@@ -466,16 +466,17 @@ footer p{margin:2px 0 0;font:italic 400 16px "Bodoni Moda",serif;color:#fff;opac
     if (!form.reportValidity()) return;
     send.disabled = true;
     try {
-      const body = new URLSearchParams(new FormData(form)).toString();
-      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
-      if (!res.ok) throw new Error('status ' + res.status);
+      const fd = new FormData(form);
+      if (!fd.get('bot-field')) {
+        const map = { name: 393170798, contact: 1798263595, attending: 1596395310, guests: 782513838, guest_names: 986194629, dietary: 678527079, message: 220419384 };
+        const body = new URLSearchParams();
+        for (const k in map) body.append('entry.' + map[k], (fd.get(k) || '').toString());
+        await fetch('https://docs.google.com/forms/d/e/1FAIpQLSeBXCKKo3MQ13XZp7-W5xVYdHLlhtLHcYitqQtyjJpcZLaPRA/formResponse', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
+      }
       form.classList.add('hide'); done.classList.remove('hide');
       done.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (err) {
-      const preview = /claude/.test(location.hostname) || location.protocol === 'file:';
-      msg.textContent = preview
-        ? t('這是預覽版本，網站放上 Netlify 後才能收到回覆。', 'This is a preview. Replies are saved once the site is live on Netlify.')
-        : t('回覆沒有送出。請檢查網路後再試一次，或直接傳訊息給我們。', 'Your reply was not sent. Check your connection and try again, or message us directly.');
+      msg.textContent = t('回覆沒有送出。請檢查網路後再試一次，或直接傳訊息給我們。', 'Your reply was not sent. Check your connection and try again, or message us directly.');
     } finally { send.disabled = false; }
   });
   document.getElementById('again').addEventListener('click', () => {
