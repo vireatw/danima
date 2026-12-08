@@ -139,16 +139,21 @@ html[lang=zh-Hant] .hint{font-style:normal;letter-spacing:.2em;font-size:14px}
 <!-- HERO -->
 <style>
 .hero{position:relative;justify-self:stretch;margin:calc(-1*clamp(72px,10vw,120px)) -16px 0;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 24px 110px;box-sizing:border-box;overflow:hidden;isolation:isolate;text-align:center;color:var(--ox);background:var(--grain-s),#ece3d6}
-.hero .vines{position:absolute;inset:0;z-index:-1;mix-blend-mode:multiply;opacity:0;transition:opacity 1.6s ease .3s}
+.hero .vines{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 1.6s ease .3s}
 body:not(.locked) .hero .vines{opacity:1}
-.hero .vines img{position:absolute;display:block;height:auto;will-change:transform;animation:sway 8s ease-in-out infinite alternate}
-.hero .vines .tl{top:0;left:0;width:min(46%,330px);transform-origin:0 0;animation-duration:8.5s}
-.hero .vines .tr{top:0;right:0;width:min(40%,290px);transform-origin:100% 0;animation-name:swayr;animation-duration:9.5s;animation-delay:-3s}
-.hero .vines .bl{bottom:0;left:0;width:min(29%,215px);transform-origin:0 100%;animation-name:swayr;animation-duration:10s;animation-delay:-5s}
-.hero .vines .br{bottom:0;right:0;width:min(34%,255px);transform-origin:100% 100%;animation-duration:9s;animation-delay:-2s}
-@keyframes sway{from{transform:rotate(-1.6deg) translate3d(0,0,0)}to{transform:rotate(1.8deg) translate3d(0,3px,0)}}
-@keyframes swayr{from{transform:rotate(1.5deg) translate3d(0,0,0)}to{transform:rotate(-1.9deg) translate3d(0,3px,0)}}
-@media (prefers-reduced-motion:reduce){.hero .vines img{animation:none}}
+.vine{position:absolute;animation:drift 12s ease-in-out infinite alternate}
+.vine.tl{top:0;left:0;width:min(46%,330px);transform-origin:0 0}
+.vine.tr{top:0;right:0;width:min(40%,290px);transform-origin:100% 0;animation-delay:-4s;animation-direction:alternate-reverse}
+.vine.bl{bottom:0;left:0;width:min(29%,215px);transform-origin:0 100%;animation-delay:-7s;animation-direction:alternate-reverse}
+.vine.br{bottom:0;right:0;width:min(34%,255px);transform-origin:100% 100%;animation-delay:-2s}
+.vine img{position:absolute;display:block}
+.vine .b{inset:0;width:100%;height:100%}
+.vine .p{left:var(--l);top:var(--t);width:var(--w);height:auto;transform-origin:var(--ox) var(--oy);animation:leaf var(--d) ease-in-out var(--dl) infinite;will-change:transform;backface-visibility:hidden}
+.vine .p.g{animation-name:grape}
+@keyframes drift{from{transform:rotate(-.45deg)}to{transform:rotate(.5deg)}}
+@keyframes leaf{0%,100%{transform:rotate(calc(var(--a)*-1))}21%{transform:rotate(calc(var(--a)*.55)) skewX(calc(var(--a)*.28))}40%{transform:rotate(calc(var(--a)*-.25))}62%{transform:rotate(var(--a)) skewX(calc(var(--a)*-.22))}81%{transform:rotate(calc(var(--a)*.1))}}
+@keyframes grape{0%,100%{transform:rotate(calc(var(--a)*-1))}50%{transform:rotate(var(--a))}}
+@media (prefers-reduced-motion:reduce){.vine,.vine .p{animation:none}}
 .sheet::after{content:"";position:absolute;inset:0;background:url(img/paper.webp) 0 0/300px auto;mix-blend-mode:overlay;pointer-events:none;z-index:-1}.sheet{isolation:isolate}
 .hero p{margin:0}
 .hero .pre{font-style:italic;font-size:19px;color:var(--soft)}
@@ -158,7 +163,7 @@ html[lang=zh-Hant] .hero .pre{font-style:normal;letter-spacing:.3em;font-size:15
 .inv{margin-top:clamp(0px,2vw,24px)}
 </style>
 <header class="hero">
-  <div class="vines" aria-hidden="true"><img class="tl" src="img/vine-tl.webp" alt=""><img class="tr" src="img/vine-tr.webp" alt=""><img class="bl" src="img/vine-bl.webp" alt=""><img class="br" src="img/vine-br.webp" alt=""></div>
+  <div class="vines" aria-hidden="true"><div class="vine tl" style="aspect-ratio:0.7167"><img class="b" src="img/v-tl.webp" alt=""><img class="p g" src="img/v-tl-0.webp" alt="" style="--l:12.98%;--t:33.75%;--w:22.87%;--ox:59.8%;--oy:3.9%;--a:2.52deg;--d:4.84s;--dl:-3.91s"><img class="p" src="img/v-tl-1.webp" alt="" style="--l:1.07%;--t:0.00%;--w:49.03%;--ox:15.5%;--oy:31.9%;--a:2.63deg;--d:3.32s;--dl:-3.50s"><img class="p" src="img/v-tl-2.webp" alt="" style="--l:55.14%;--t:7.29%;--w:14.73%;--ox:4.3%;--oy:54.1%;--a:6.46deg;--d:4.10s;--dl:-0.42s"><img class="p" src="img/v-tl-3.webp" alt="" style="--l:0.00%;--t:44.38%;--w:18.31%;--ox:44.0%;--oy:95.7%;--a:7.39deg;--d:3.24s;--dl:-3.39s"><img class="p" src="img/v-tl-4.webp" alt="" style="--l:0.00%;--t:77.01%;--w:12.21%;--ox:44.8%;--oy:5.2%;--a:-7.79deg;--d:4.44s;--dl:-0.37s"></div><div class="vine tr" style="aspect-ratio:0.6885"><img class="b" src="img/v-tr.webp" alt=""><img class="p g" src="img/v-tr-0.webp" alt="" style="--l:65.61%;--t:32.75%;--w:23.10%;--ox:44.0%;--oy:5.3%;--a:2.25deg;--d:4.95s;--dl:-3.34s"><img class="p" src="img/v-tr-1.webp" alt="" style="--l:46.41%;--t:0.00%;--w:48.31%;--ox:10.5%;--oy:18.9%;--a:-2.25deg;--d:3.43s;--dl:-0.71s"><img class="p" src="img/v-tr-2.webp" alt="" style="--l:21.10%;--t:11.18%;--w:25.32%;--ox:60.3%;--oy:13.0%;--a:7.27deg;--d:4.67s;--dl:-0.62s"><img class="p" src="img/v-tr-3.webp" alt="" style="--l:83.33%;--t:19.90%;--w:16.67%;--ox:46.0%;--oy:91.8%;--a:7.21deg;--d:4.36s;--dl:-0.38s"><img class="p" src="img/v-tr-4.webp" alt="" style="--l:80.70%;--t:49.53%;--w:19.30%;--ox:73.2%;--oy:3.2%;--a:-7.73deg;--d:4.24s;--dl:-3.19s"><img class="p" src="img/v-tr-5.webp" alt="" style="--l:73.63%;--t:65.80%;--w:13.71%;--ox:85.8%;--oy:80.8%;--a:7.42deg;--d:5.22s;--dl:-2.17s"></div><div class="vine bl" style="aspect-ratio:0.4756"><img class="b" src="img/v-bl.webp" alt=""><img class="p g" src="img/v-bl-0.webp" alt="" style="--l:30.53%;--t:62.22%;--w:32.24%;--ox:45.4%;--oy:6.5%;--a:-2.99deg;--d:5.72s;--dl:-1.46s"><img class="p" src="img/v-bl-1.webp" alt="" style="--l:5.45%;--t:9.56%;--w:19.78%;--ox:53.1%;--oy:91.5%;--a:-7.56deg;--d:5.11s;--dl:-4.38s"><img class="p" src="img/v-bl-2.webp" alt="" style="--l:15.58%;--t:27.48%;--w:31.62%;--ox:14.1%;--oy:18.3%;--a:7.75deg;--d:3.27s;--dl:-3.07s"><img class="p" src="img/v-bl-3.webp" alt="" style="--l:36.29%;--t:48.74%;--w:16.20%;--ox:19.0%;--oy:80.3%;--a:8.08deg;--d:3.45s;--dl:-2.93s"><img class="p" src="img/v-bl-4.webp" alt="" style="--l:0.00%;--t:51.11%;--w:30.06%;--ox:95.5%;--oy:31.6%;--a:-8.54deg;--d:3.28s;--dl:-3.35s"><img class="p" src="img/v-bl-5.webp" alt="" style="--l:0.00%;--t:75.48%;--w:50.62%;--ox:23.8%;--oy:6.9%;--a:-5.36deg;--d:3.91s;--dl:-2.98s"><img class="p" src="img/v-bl-6.webp" alt="" style="--l:56.54%;--t:80.67%;--w:20.40%;--ox:16.3%;--oy:85.9%;--a:6.53deg;--d:3.32s;--dl:-1.62s"></div><div class="vine br" style="aspect-ratio:0.4952"><img class="b" src="img/v-br.webp" alt=""><img class="p g" src="img/v-br-0.webp" alt="" style="--l:74.77%;--t:37.54%;--w:17.37%;--ox:51.9%;--oy:8.8%;--a:-2.26deg;--d:5.72s;--dl:-3.88s"><img class="p g" src="img/v-br-1.webp" alt="" style="--l:41.18%;--t:73.61%;--w:28.57%;--ox:60.2%;--oy:8.1%;--a:2.48deg;--d:5.22s;--dl:-4.01s"><img class="p" src="img/v-br-2.webp" alt="" style="--l:55.60%;--t:18.29%;--w:33.72%;--ox:91.0%;--oy:7.2%;--a:-7.43deg;--d:3.92s;--dl:-3.67s"><img class="p" src="img/v-br-3.webp" alt="" style="--l:91.25%;--t:20.40%;--w:8.75%;--ox:36.4%;--oy:83.3%;--a:6.51deg;--d:4.87s;--dl:-0.78s"><img class="p" src="img/v-br-4.webp" alt="" style="--l:41.96%;--t:54.62%;--w:58.04%;--ox:60.1%;--oy:27.8%;--a:2.33deg;--d:5.21s;--dl:-2.98s"><img class="p" src="img/v-br-5.webp" alt="" style="--l:23.94%;--t:86.62%;--w:19.56%;--ox:85.9%;--oy:19.4%;--a:-7.39deg;--d:4.36s;--dl:-5.30s"><img class="p" src="img/v-br-6.webp" alt="" style="--l:3.86%;--t:88.15%;--w:13.51%;--ox:92.5%;--oy:26.3%;--a:-8.32deg;--d:3.74s;--dl:-2.49s"></div></div>
   <p class="pre rv"><span class="en">We are getting married</span><span class="zh">我們要結婚了</span></p>
   <h1 class="script rv" style="--d:.25s"><span>Danny</span><span class="amp">&amp;</span><span>Ima</span></h1>
   <p class="d rv" style="--d:.5s">24 June 2027</p>
