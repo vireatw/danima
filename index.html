@@ -443,7 +443,7 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
   let vsrc = '';
   const startVideo = () => { if (vsrc && envv.getAttribute('src') !== vsrc) { envv.preload = 'auto'; envv.src = vsrc; } };
   const loadVines = () => { document.querySelectorAll('img[data-src]').forEach((im) => { im.src = im.dataset.src; im.removeAttribute('data-src'); }); };
-  const afterPoster = (url) => { const im = new Image(); let done = false; const go = () => { if (done) return; done = true; startVideo(); envv.addEventListener('canplaythrough', loadVines, { once: true }); setTimeout(loadVines, 7000); }; im.onload = go; im.onerror = go; im.src = url; setTimeout(go, 5000); };
+  const afterPoster = (url) => { const im = new Image(); let done = false; const go = () => { if (done) return; done = true; startVideo(); envv.addEventListener('canplaythrough', loadVines, { once: true }); setTimeout(loadVines, 7000); }; im.onload = () => { if (!env.classList.contains('contain')) envv.style.backgroundImage = 'url(' + url + ')'; go(); }; im.onerror = go; im.src = url; setTimeout(go, 5000); };
   const useTall = () => { envv.poster = 'img/envelope.webp'; vsrc = 'img/envelope.mp4'; afterPoster('img/envelope.webp'); };
   let triedWide = false;
   envv.addEventListener('error', () => {
