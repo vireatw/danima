@@ -8,7 +8,7 @@
 <meta name="claude:search" content="A bilingual Chinese and English digital wedding invitation website with RSVP. It opens with a video of a wine-coloured envelope embossed with grapevines opening and closed by a glossy wine-red wax seal, then lays out ivory cards with blind-embossed grapevine corners: a formal invitation, a countdown, oil paintings of a stone winery and its gardens, a venue card, an evening schedule, notes and a reply card. Similar to an online save-the-date or e-vite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Noto+Serif+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Pinyon+Script&family=LXGW+WenKai+TC:wght@300;400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: formal, hushed, tactile — an engraved invitation, not a web page.
    IDEA: a letterpress stationery suite pulled from a velvet envelope and laid out on the velvet.
@@ -20,16 +20,16 @@
 --grain-s:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .15 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--grain-s),#ece3d6;color:var(--ink);font:18px/1.65 "EB Garamond","Noto Serif TC",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--grain-s),#ece3d6;color:var(--ink);font:400 20px/1.6 "Cormorant Garamond","LXGW WenKai TC",Georgia,serif;font-variant-numeric:lining-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden;height:100vh}
 html[lang=en] .zh,html[lang=zh-Hant] .en{display:none!important}
-html[lang=zh-Hant] body{font-family:"Noto Serif TC","EB Garamond",serif;font-size:16px;font-weight:300;line-height:1.9}
+html[lang=zh-Hant] body{font-family:"LXGW WenKai TC","Cormorant Garamond",serif;font-size:17px;font-weight:400;line-height:1.9}
 .script{font-family:"Pinyon Script",cursive;font-weight:400}
-.didone{font-family:"Bodoni Moda","Noto Serif TC",serif}
+.didone{font-family:"Cormorant Garamond","LXGW WenKai TC",serif}
 .suite{display:grid;justify-items:center;gap:clamp(64px,11vw,112px);padding:clamp(72px,10vw,120px) 16px clamp(72px,10vw,120px)}
 .sheet{position:relative;width:min(100%,var(--w,560px));background:var(--grain-s),var(--paper);padding:clamp(48px,9vw,76px) clamp(26px,7vw,60px);text-align:center;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 1px rgba(70,45,25,.14),0 3px 8px rgba(70,45,25,.1),0 26px 44px -20px rgba(70,45,25,.4)}
 .sheet.ruled::before{content:"";position:absolute;inset:11px;border:1px solid rgba(165,140,88,.75);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px rgba(165,140,88,.4);pointer-events:none}
-h2{font:italic 400 clamp(30px,6.4vw,40px)/1.1 "Bodoni Moda","Noto Serif TC",serif;margin:0 0 22px;letter-spacing:.01em}
+h2{font:italic 400 clamp(34px,6.4vw,45px)/1.1 "Cormorant Garamond","LXGW WenKai TC",serif;margin:0 0 22px;letter-spacing:.01em}
 html[lang=zh-Hant] h2{font-style:normal;font-weight:400;letter-spacing:.2em;padding-left:.2em;font-size:clamp(24px,5.4vw,30px)}
 a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -84,7 +84,7 @@ a{color:inherit}
 <audio id="bgm" loop preload="none" src="img/music.mp3"></audio>
 <button class="lang" id="lang" type="button" aria-label="Switch language"><span class="zh">English</span><span class="en">中文</span></button>
 <style>
-.lang{position:fixed;top:12px;right:12px;z-index:60;height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(165,140,88,.7);background:rgba(243,238,226,.94);color:var(--ink);font:400 15px "EB Garamond","Noto Serif TC",serif;cursor:pointer}
+.lang{position:fixed;top:12px;right:12px;z-index:60;height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(165,140,88,.7);background:rgba(243,238,226,.94);color:var(--ink);font:400 15px "Cormorant Garamond","LXGW WenKai TC",serif;cursor:pointer}
 .lang:focus-visible{outline:2px solid var(--ox);outline-offset:3px}
 </style>
 
@@ -102,7 +102,7 @@ a{color:inherit}
 #env.open .slip{transform:translate(-50%,-24vh)}
 .slip .emb{width:26%}
 .slip .script{font-size:42px;line-height:1.1;color:var(--ox);margin-top:6px}
-.slip .d{font:italic 400 15px "Bodoni Moda",serif;color:var(--soft);margin-top:4px}
+.slip .d{font:italic 400 17px "Cormorant Garamond",serif;color:var(--soft);margin-top:4px}
 .sealbtn{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);width:clamp(108px,28vw,140px);z-index:4;border:0;background:none;padding:0;cursor:pointer;transition:transform .5s ease,opacity .45s ease}
 .sealbtn:focus-visible{outline:2px solid #f6e3dd;outline-offset:8px;border-radius:50%}
 #env.open .sealbtn{transform:translate(-50%,-50%) scale(1.18);opacity:0}
@@ -117,8 +117,8 @@ html.sealed,html.sealed body{background:#610d14}#env.vid .sealbtn,#env.vid .to{d
 #env.wide:not(.contain) #envv{object-position:50% 80%}#env.wide.vid:not(.contain) .hint{bottom:4%}
 #env.vid{transition:opacity 1s ease .1s,visibility 0s linear 1.1s}
 .to{top:70%}.to .script{font-size:clamp(44px,12vw,64px);line-height:1}
-.to span{display:block;font:italic 400 16px "Bodoni Moda","Noto Serif TC",serif;opacity:.8;margin-top:8px}
-.hint{bottom:5%;font-style:italic;font-size:17px;opacity:.85;animation:breathe 2.8s ease-in-out infinite}
+.to span{display:block;font:italic 400 18px "Cormorant Garamond","LXGW WenKai TC",serif;opacity:.8;margin-top:8px}
+.hint{bottom:5%;font-style:italic;font-size:19px;opacity:.85;animation:breathe 2.8s ease-in-out infinite}
 html[lang=zh-Hant] .hint{font-style:normal;letter-spacing:.2em;text-indent:.2em;font-size:14px}
 @keyframes breathe{50%{opacity:.45}}
 #env.open .to,#env.open .hint{opacity:0;animation:none}
@@ -157,10 +157,10 @@ body:not(.locked) .hero .vines{opacity:1}
 .nw{white-space:nowrap}.hero p,.sheet p,.sheet h2,.scene h2,.scene p,.know h2,footer p{text-wrap:balance}
 .sheet::after{content:"";position:absolute;inset:0;background:url(img/paper.webp) 0 0/300px auto;mix-blend-mode:overlay;pointer-events:none;z-index:-1}.sheet{isolation:isolate}
 .hero p{margin:0}
-.hero .pre{font-style:italic;font-size:19px;color:var(--soft)}
+.hero .pre{font-style:italic;font-size:22px;color:var(--soft)}
 html[lang=zh-Hant] .hero .pre{font-style:normal;letter-spacing:.3em;padding-left:.3em;font-size:15px}
 .hero .script{font-size:clamp(66px,19vw,116px);line-height:1;margin:18px 0 14px;font-weight:400}.hero .script span{display:block}.hero .script .amp{font-size:.46em;line-height:1.5;color:var(--soft)}
-.hero .d{font:italic 400 19px "Bodoni Moda",serif;color:var(--ink);margin-top:2px}
+.hero .d{font:italic 400 21px "Cormorant Garamond",serif;color:var(--ink);margin-top:2px}
 .inv{margin-top:clamp(0px,2vw,24px)}
 </style>
 <header class="hero">
@@ -174,16 +174,16 @@ html[lang=zh-Hant] .hero .pre{font-style:normal;letter-spacing:.3em;padding-left
 <style>
 .inv .crest{width:min(52%,210px);height:auto;color:#6f7f58;margin-bottom:22px}.inv .art+.crest{display:none}.inv .art{margin:-28px 0 6px}
 .inv{padding-top:clamp(118px,30vw,150px);padding-bottom:clamp(118px,30vw,150px)}.inv p{margin:0}
-.inv .pre{font-style:italic;font-size:19px;color:var(--soft)}
+.inv .pre{font-style:italic;font-size:22px;color:var(--soft)}
 html[lang=zh-Hant] .inv .pre{font-style:normal;letter-spacing:.24em;padding-left:.24em;font-size:15px}
 .names{margin:22px 0 20px;color:var(--ox);line-height:.92}
 .names .script{display:block;font-size:clamp(76px,22vw,124px)}
-.names i{display:block;font:italic 400 22px/1.6 "Bodoni Moda","Noto Serif TC",serif;color:var(--soft)}
+.names i{display:block;font:italic 400 25px/1.6 "Cormorant Garamond","LXGW WenKai TC",serif;color:var(--soft)}
 html[lang=zh-Hant] .names i{font-style:normal;font-size:18px}
 .inv .hair{width:56px;height:1px;background:var(--brass);margin:26px auto}
-.inv .when{font-size:clamp(19px,4.4vw,22px);line-height:1.7}
+.inv .when{font-size:clamp(21px,4.9vw,24px);line-height:1.7}
 html[lang=zh-Hant] .inv .when{font-size:17px;letter-spacing:.14em;padding-left:.14em;line-height:2.1}
-.inv .venue{font:italic 400 clamp(24px,5.6vw,30px)/1.25 "Bodoni Moda",serif;margin-top:4px}
+.inv .venue{font:italic 400 clamp(27px,5.6vw,34px)/1.25 "Cormorant Garamond",serif;margin-top:4px}
 .inv .city{color:var(--soft);margin-top:6px}
 </style>
 <section class="sheet vinecard inv rv" id="top">
@@ -206,8 +206,8 @@ html[lang=zh-Hant] .inv .when{font-size:17px;letter-spacing:.14em;padding-left:.
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .cd div{padding:4px 2px;border-left:1px solid rgba(239,232,214,.4)}
 .cd div:first-child{border-left:0}
-.cd b{color:#fff;display:block;font:400 clamp(40px,12vw,76px)/1 "Bodoni Moda",serif;font-variant-numeric:lining-nums tabular-nums}
-.cd span{font-style:italic;font-size:16px;opacity:.75}
+.cd b{color:#fff;display:block;font:400 clamp(45px,12vw,85px)/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums tabular-nums}
+.cd span{font-style:italic;font-size:18px;opacity:.75}
 html[lang=zh-Hant] .cd span{font-style:normal;font-size:14px;letter-spacing:.2em;padding-left:.2em}
 </style>
 <section class="scene countscene" id="count">
@@ -229,7 +229,7 @@ html[lang=zh-Hant] .cd span{font-style:normal;font-size:14px;letter-spacing:.2em
 .where{--w:440px;background:var(--grain-s),var(--paper2);transform:rotate(-.7deg)}
 .wcart{display:block;width:100%;height:auto;margin:-14px auto 10px}.reply .wcart{margin:-6px auto 18px}
 .where{padding-top:34px}.where h2{color:var(--ox)}.where .oil{width:calc(100% + 2*clamp(26px,7vw,60px));height:auto;margin:-34px calc(-1*clamp(26px,7vw,60px)) 26px;max-width:none}.where{overflow:hidden}.pic{position:relative;aspect-ratio:16/9;margin:-34px calc(-1*clamp(26px,7vw,60px)) 26px;overflow:hidden;background:#d9cfc0}.pic img,.pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pic video{opacity:0;transition:opacity 1.2s}.pic video.on{opacity:1}
-.where .v{font:400 clamp(24px,5.6vw,28px)/1.25 "Bodoni Moda",serif;margin:0 0 8px}
+.where .v{font:400 clamp(27px,5.6vw,31px)/1.25 "Cormorant Garamond",serif;margin:0 0 8px}
 .where p{margin:0}
 .link{display:inline-block;margin-top:20px;padding:10px 2px 6px;min-height:44px;color:var(--ox);text-decoration:none;border-bottom:1px solid var(--brass);font-style:italic;font-size:19px}
 html[lang=zh-Hant] .link{font-style:normal;font-size:16px;letter-spacing:.1em;padding-left:.1em}
@@ -252,10 +252,10 @@ html[lang=zh-Hant] .link{font-style:normal;font-size:16px;letter-spacing:.1em;pa
 .eve ol{list-style:none;margin:0;padding:0}
 .eve li{padding:14px 0;border-top:1px solid rgba(239,232,214,.22)}
 .eve li:first-child{border-top:0}
-.eve time{display:block;font:italic 400 17px/1.2 "Bodoni Moda",serif;opacity:.75;white-space:nowrap}
-.eve b{display:block;font:400 24px/1.3 "Bodoni Moda","Noto Serif TC",serif}
+.eve time{display:block;font:italic 400 19px/1.2 "Cormorant Garamond",serif;opacity:.75;white-space:nowrap}
+.eve b{display:block;font:400 27px/1.3 "Cormorant Garamond","LXGW WenKai TC",serif}
 html[lang=zh-Hant] .eve b{font-size:20px;letter-spacing:.16em;padding-left:.16em}
-.eve small{display:block;margin-top:18px;font-size:15px;font-style:italic;opacity:.7}
+.eve small{display:block;margin-top:18px;font-size:17px;font-style:italic;opacity:.7}
 html[lang=zh-Hant] .eve small{font-style:normal;font-size:13px}
 </style>
 <section class="scene evescene" id="schedule">
@@ -278,7 +278,7 @@ html[lang=zh-Hant] .eve small{font-style:normal;font-size:13px}
 .know{color:var(--ink);width:min(100%,520px)}
 .know h2{color:var(--ox);text-align:center}
 .know div{padding:20px 0;border-top:1px solid rgba(39,35,28,.18)}.know .oil{margin-bottom:26px;border:8px solid var(--paper);box-shadow:0 14px 30px -14px rgba(70,45,25,.45)}
-.know h3{color:var(--ox);font:italic 400 23px/1.2 "Bodoni Moda","Noto Serif TC",serif;margin:0 0 6px}
+.know h3{color:var(--ox);font:italic 400 26px/1.2 "Cormorant Garamond","LXGW WenKai TC",serif;margin:0 0 6px}
 html[lang=zh-Hant] .know h3{font-style:normal;font-size:18px;letter-spacing:.16em}
 .know p{margin:0;opacity:.9}
 </style>
@@ -302,10 +302,10 @@ html[lang=zh-Hant] .know h3{font-style:normal;font-size:18px;letter-spacing:.16e
 .reply .by{color:var(--soft);font-style:italic;margin:0 0 30px}
 html[lang=zh-Hant] .reply .by{font-style:normal;font-size:14px;letter-spacing:.1em;padding-left:.1em}
 .f{margin-bottom:24px}
-.f>label,.f legend{display:block;font-style:italic;font-size:17px;color:var(--soft);padding:0;margin-bottom:2px}
+.f>label,.f legend{display:block;font-style:italic;font-size:19px;color:var(--soft);padding:0;margin-bottom:2px}
 html[lang=zh-Hant] .f>label,html[lang=zh-Hant] .f legend{font-style:normal;font-size:14px;letter-spacing:.08em}
 fieldset{border:0;margin:0;padding:0}
-input[type=text],select,textarea{width:100%;min-height:44px;padding:8px 2px;border:0;border-bottom:1px solid #b9ad92;border-radius:0;background:transparent;font:20px "EB Garamond","Noto Serif TC",serif;color:var(--ink);-webkit-appearance:none;appearance:none}
+input[type=text],select,textarea{width:100%;min-height:44px;padding:8px 2px;border:0;border-bottom:1px solid #b9ad92;border-radius:0;background:transparent;font:20px "Cormorant Garamond","LXGW WenKai TC",serif;color:var(--ink);-webkit-appearance:none;appearance:none}
 select{background:linear-gradient(45deg,transparent 50%,var(--soft) 50%) right 12px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--soft) 50%) right 6px center/6px 6px no-repeat}
 textarea{min-height:76px;resize:vertical;line-height:1.5}
 input:focus,select:focus,textarea:focus{outline:0;border-bottom:2px solid var(--ox);padding-bottom:7px}
@@ -315,11 +315,11 @@ html[lang=zh-Hant] .choice label{font-size:17px;letter-spacing:.1em}
 .choice input{-webkit-appearance:none;appearance:none;flex:none;width:20px;height:20px;margin:0;border:1px solid var(--soft);border-radius:50%;background:transparent}
 .choice input:checked{border-color:var(--ox);background:radial-gradient(var(--ox) 0 45%,transparent 50%)}
 .choice input:focus-visible{outline:2px solid var(--ox);outline-offset:3px}
-.send{display:block;width:100%;min-height:54px;margin-top:8px;border:0;border-radius:1px;background:var(--grain),var(--ox);color:var(--cream);font:italic 400 21px "Bodoni Moda","Noto Serif TC",serif;cursor:pointer}
+.send{display:block;width:100%;min-height:54px;margin-top:8px;border:0;border-radius:1px;background:var(--grain),var(--ox);color:var(--cream);font:italic 400 24px "Cormorant Garamond","LXGW WenKai TC",serif;cursor:pointer}
 html[lang=zh-Hant] .send{font-style:normal;font-size:17px;letter-spacing:.3em;text-indent:.3em}
 .send:hover{background-color:var(--ox-l)}.send:disabled{opacity:.6;cursor:wait}
 .send:focus-visible{outline:2px solid var(--ox);outline-offset:4px}
-.msg{margin:14px 0 0;font-size:16px;color:var(--ox);text-align:center;min-height:1em}
+.msg{margin:14px 0 0;font-size:18px;color:var(--ox);text-align:center;min-height:1em}
 .hide{display:none!important}
 .done{text-align:center;padding:10px 0}
 .done svg{width:92px;height:92px}
@@ -377,7 +377,7 @@ html[lang=zh-Hant] .send{font-style:normal;font-size:17px;letter-spacing:.3em;te
 footer{text-align:center;color:#fff;padding:64px 20px 72px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 footer svg{width:64px;height:64px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
 footer .script{font-size:46px;line-height:1.1;margin-top:10px}
-footer p{margin:2px 0 0;font:italic 400 16px "Bodoni Moda",serif;color:#fff;opacity:.9}
+footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#fff;opacity:.9}
 </style>
 
 <script>
