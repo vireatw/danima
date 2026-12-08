@@ -148,7 +148,7 @@ html[lang=zh-Hant] .hint{font-style:normal;letter-spacing:.2em;text-indent:.2em;
 <!-- HERO -->
 <style>
 .hero{position:relative;justify-self:stretch;margin:calc(-1*clamp(72px,10vw,120px)) -16px 0;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 24px 110px;box-sizing:border-box;overflow:hidden;isolation:isolate;text-align:center;color:var(--ox);background:var(--grain-s),#ece3d6}
-.hero .vines{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 1.6s ease .3s}
+.hero .vines{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s ease}
 body:not(.locked) .hero .vines{opacity:1}
 .vine{position:absolute;animation:drift 12s ease-in-out infinite alternate}
 .vine.tl{top:0;left:0;width:min(46%,330px);transform-origin:0 0}
@@ -443,7 +443,7 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
   let vsrc = '';
   const startVideo = () => { if (vsrc && envv.getAttribute('src') !== vsrc) { envv.preload = 'auto'; envv.src = vsrc; } };
   const loadVines = () => { document.querySelectorAll('img[data-src]').forEach((im) => { im.src = im.dataset.src; im.removeAttribute('data-src'); }); };
-  const afterPoster = (url) => { const im = new Image(); let done = false; const go = () => { if (done) return; done = true; startVideo(); envv.addEventListener('canplaythrough', loadVines, { once: true }); setTimeout(loadVines, 7000); }; im.onload = () => { if (!env.classList.contains('contain')) envv.style.backgroundImage = 'url(' + url + ')'; go(); }; im.onerror = go; im.src = url; setTimeout(go, 5000); };
+  const afterPoster = (url) => { const im = new Image(); let done = false; const go = () => { if (done) return; done = true; startVideo(); document.querySelectorAll('.vines img[data-src]').forEach((v) => { v.src = v.dataset.src; v.removeAttribute('data-src'); }); envv.addEventListener('canplaythrough', loadVines, { once: true }); setTimeout(loadVines, 7000); }; im.onload = () => { if (!env.classList.contains('contain')) envv.style.backgroundImage = 'url(' + url + ')'; go(); }; im.onerror = go; im.src = url; setTimeout(go, 5000); };
   const useTall = () => { envv.poster = 'img/envelope.webp'; vsrc = 'img/envelope.mp4'; afterPoster('img/envelope.webp'); };
   let triedWide = false;
   envv.addEventListener('error', () => {
