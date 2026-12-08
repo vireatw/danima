@@ -257,12 +257,12 @@ html[lang=zh-Hant] .link{font-style:normal;font-size:16px;letter-spacing:.1em;pa
 <!-- SCHEDULE -->
 <style>
 .glass{position:relative;justify-self:stretch;margin:0 -16px;background:#1d140d;color:var(--cream);text-align:center;overflow:hidden;isolation:isolate}
-.gbg{position:absolute;inset:-40px;z-index:-1;background:url(img/g3/000.webp) center/cover no-repeat;filter:blur(28px) brightness(.55);transform:scale(1.1)}
-.gstage{position:relative;width:min(100%,calc(94svh*9/17),560px);margin:0 auto;aspect-ratio:9/17;background:#140c07}
-#gcv{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:9/16}
+.gbg{display:none}
+.gstage{position:relative;width:100%;background:#140c07}.gview{position:relative;aspect-ratio:9/16;overflow:hidden}
+#gcv{display:block;position:absolute;inset:0;width:100%;height:100%}
 .evehead{position:absolute;left:0;right:0;top:7.5%;margin:0;color:var(--cream);font-size:clamp(38px,10vw,56px);text-shadow:0 2px 16px rgba(0,0,0,.7),0 0 34px rgba(0,0,0,.45)}
 html[lang=zh-Hant] .evehead{font-size:clamp(28px,7.6vw,40px)}
-.gpanel{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 14px;background:linear-gradient(rgba(20,12,7,0),rgba(20,12,7,.66) 24%,rgba(20,12,7,.9) 50%,#140c07 68%)}
+.gpanel{position:relative;margin-top:-27vw;padding:18px 12px 16px;background:linear-gradient(rgba(20,12,7,0),rgba(20,12,7,.66) 24%,rgba(20,12,7,.9) 50%,#140c07 68%)}
 .gitems{list-style:none;margin:0;padding:0;position:relative;height:46px}
 .gitems li{position:absolute;inset:0;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
 .gitems li.on{opacity:1;transform:none}
@@ -279,12 +279,20 @@ html[lang=zh-Hant] .gitems b{font-size:clamp(22px,6vw,28px);letter-spacing:.16em
 .gline button:focus-visible{outline:2px solid var(--cream);outline-offset:-2px;border-radius:6px}
 .gpanel small{display:block;margin-top:8px;font-size:14px;font-style:italic;opacity:.6;text-wrap:balance}
 html[lang=zh-Hant] .gpanel small{font-style:normal;font-size:12px}
+
+@media (min-aspect-ratio:7/10){
+.gview{aspect-ratio:auto;width:100%;height:min(56.25vw,calc(100svh - 150px));min-height:min(56.25vw,340px)}
+#gcv{object-fit:cover;object-position:50% 58%}
+.glass .evehead{top:6%;font-size:clamp(30px,5vw,54px)}
+.gpanel{margin:0 auto;max-width:600px;padding:14px 16px 18px;background:none}
+}
+@media (min-aspect-ratio:7/10) and (max-height:520px){.glass .evehead{top:3%;font-size:24px}#gcv{object-position:50% 46%}}
 </style>
 <section class="glass" id="schedule" aria-label="Schedule">
 <div class="gbg" aria-hidden="true"></div>
 <div class="gstage" id="glass">
-  <canvas id="gcv" width="720" height="1280" role="img" aria-label="A glass of red wine on a white linen table in the winery courtyard at dusk"></canvas>
-  <h2 class="evehead"><span class="en">The evening</span><span class="zh">當晚流程</span></h2>
+  <div class="gview"><canvas id="gcv" width="720" height="1280" role="img" aria-label="A glass of red wine on a white linen table in the winery courtyard at dusk"></canvas>
+  <h2 class="evehead"><span class="en">The evening</span><span class="zh">當晚流程</span></h2></div>
   <div class="gpanel">
   <ol class="gitems" aria-live="polite">
     <li class="on"><time>6:00</time><b><span class="en">Ceremony on the lawn</span><span class="zh">草坪證婚</span></b></li>
@@ -529,13 +537,16 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
 (() => {
   const sec = document.getElementById('glass'); if (!sec) return;
   const cv = document.getElementById('gcv'), cx = cv.getContext('2d'), items = [...sec.querySelectorAll('.gitems li')], btns = [...sec.querySelectorAll('.gline button')];
+  const mq = matchMedia('(min-aspect-ratio: 7/10)'); let dir = '', seen = false;
   const N = 61, frames = new Array(N), still = matchMedia('(prefers-reduced-motion: reduce)').matches; let cur = 0, target = 0, shown = -1, timer = 0;
   const draw = () => { let i = -1;
     for (let d = 0; d < N; d++) { const a = frames[cur - d], b = frames[cur + d]; if (a && a.ok) { i = cur - d; break; } if (b && b.ok) { i = cur + d; break; } }
     if (i < 0 || i === shown) return; shown = i; cx.drawImage(frames[i], 0, 0, cv.width, cv.height); };
-  const load = (i) => { if (frames[i]) return; const im = new Image(); im.decoding = 'async'; im.onload = () => { im.ok = true; draw(); }; im.src = 'img/g3/' + String(i).padStart(3, '0') + '.webp'; frames[i] = im; };
+  const load = (i) => { if (frames[i]) return; const im = new Image(); im.decoding = 'async'; im.onload = () => { im.ok = true; draw(); }; im.src = dir + String(i).padStart(3, '0') + '.webp'; frames[i] = im; };
   const loadAll = () => { for (let i = 0; i < N; i++) load(i); };
-  if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { load(0); setTimeout(loadAll, 300); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe(sec); else loadAll();
+  const setDir = () => { const w = mq.matches; dir = w ? 'img/g3w/' : 'img/g3/'; cv.width = w ? 1280 : 720; cv.height = w ? 720 : 1280; frames.fill(undefined); shown = -1; if (seen) { load(cur); setTimeout(loadAll, 300); } };
+  setDir(); (mq.addEventListener ? mq.addEventListener('change', setDir) : mq.addListener(setDir));
+  if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { seen = true; load(cur); setTimeout(loadAll, 300); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe(sec); else { seen = true; loadAll(); }
   const step = () => { if (cur === target) { clearInterval(timer); timer = 0; return; } cur += Math.sign(target - cur); draw(); };
   const go = (k) => { items.forEach((li, j) => li.classList.toggle('on', j === k)); btns.forEach((b, j) => { b.classList.toggle('on', j === k); b.setAttribute('aria-pressed', String(j === k)); });
     loadAll(); target = Math.round(k * (N - 1) / (btns.length - 1));
