@@ -221,7 +221,7 @@ html[lang=zh-Hant] .inv .when{font-size:17px;letter-spacing:.14em;padding-left:.
 html[lang=zh-Hant] .cd span{font-style:normal;font-size:14px;letter-spacing:.2em;padding-left:.2em}
 </style>
 <section class="scene countscene" id="count">
-<div class="bg"><img loading="lazy" decoding="async" data-src="img/arch.webp" alt="Oil painting of a vine-covered stone archway with an open wooden door and a lantern" style="object-position:center"><video muted loop playsinline preload="none" data-src="img/arch.mp4" style="object-position:center"></video></div>
+<div class="bg"><img loading="lazy" decoding="async" data-src="img/wc-arch.webp" alt="Watercolour of a vine-covered stone archway with an open wooden door and a lantern" style="object-position:center"><video muted loop playsinline preload="none" data-src="img/wc-arch.mp4" style="object-position:center"></video></div>
 <div class="count rv">
   <h2><span class="en">Until we say I do</span><span class="zh">距離婚禮還有</span></h2>
   <div class="cd">
@@ -246,7 +246,7 @@ html[lang=zh-Hant] .link{font-style:normal;font-size:16px;letter-spacing:.1em;pa
 .link:hover{border-bottom-color:var(--ox)}.link:focus-visible{outline:2px solid var(--ox);outline-offset:4px}
 </style>
 <section class="sheet where rv" id="details">
-  <div class="pic"><img data-src="img/wide.webp" alt="Oil painting of V. Sattui Winery seen across its flower gardens" loading="lazy"><video muted loop playsinline preload="none" data-src="img/wide.mp4"></video></div>
+  <div class="pic"><img data-src="img/wc-wide.webp" alt="Watercolour of V. Sattui Winery seen across its flower gardens" loading="lazy"><video muted loop playsinline preload="none" data-src="img/wc-wide.mp4"></video></div>
   <h2><span class="en">The place</span><span class="zh">地點</span></h2>
   <p class="v">V. Sattui Winery</p>
   <p>1111 White Lane<br>St. Helena, CA 94574</p>
@@ -323,7 +323,7 @@ html[lang=zh-Hant] .know h3{font-style:normal;font-size:18px;letter-spacing:.16e
 .know p{margin:0;opacity:.9}.know p+p{margin-top:10px}
 </style>
 <section class="know rv" id="know">
-  <div class="oilpic"><img data-src="img/parterre.webp" width="1024" height="688" alt="Oil painting of the formal garden with boxwood hedges, a fountain and olive trees" loading="lazy"><video muted loop playsinline preload="none" data-src="img/parterre.mp4"></video></div>
+  <div class="oilpic"><img data-src="img/wc-garden.webp" width="960" height="720" alt="Watercolour of the formal garden with boxwood hedges, a fountain and olive trees" loading="lazy"><video muted loop playsinline preload="none" data-src="img/wc-garden.mp4"></video></div>
   <h2><span class="en">A few notes</span><span class="zh">貼心提醒</span></h2>
   <div><h3><span class="en">What to wear</span><span class="zh">服裝</span></h3>
     <p><span class="en">Outdoor garden formal. Ladies, a one-piece dress, please; gentlemen, a formal suit.</span><span class="zh">戶外花園正式風格。<br>女士請著 one piece 連身洋裝。<br>男士請著正式西裝套裝。</span></p></div>
@@ -545,7 +545,7 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
     if (i < 0 || i === shown) return; shown = i; cx.drawImage(frames[i], 0, 0, cv.width, cv.height); };
   const load = (i) => { if (frames[i]) return; const im = new Image(); im.decoding = 'async'; im.onload = () => { im.ok = true; draw(); }; im.src = dir + String(i).padStart(3, '0') + '.webp'; frames[i] = im; };
   const loadAll = () => { for (let i = 0; i < N; i++) load(i); };
-  const setDir = () => { const w = mq.matches; dir = w ? 'img/g4w/' : 'img/g4/'; cv.width = w ? 1120 : 540; cv.height = w ? 630 : 960; frames.fill(undefined); shown = -1; if (seen) { load(cur); setTimeout(loadAll, 300); } };
+  const setDir = () => { const w = mq.matches; dir = w ? 'img/g5w/' : 'img/g5/'; cv.width = w ? 1120 : 540; cv.height = w ? 630 : 960; frames.fill(undefined); shown = -1; if (seen) { load(cur); setTimeout(loadAll, 300); } };
   setDir(); (mq.addEventListener ? mq.addEventListener('change', setDir) : mq.addListener(setDir));
   if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { seen = true; load(cur); setTimeout(loadAll, 300); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe(sec); else { seen = true; loadAll(); }
   const step = () => { if (cur === target) { clearInterval(timer); timer = 0; return; } cur += Math.sign(target - cur); draw(); };
