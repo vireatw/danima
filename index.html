@@ -188,7 +188,7 @@ html[lang=zh-Hant] .hero .pre{font-style:normal;letter-spacing:.3em;padding-left
 html[lang=zh-Hant] .inv .pre{font-style:normal;letter-spacing:.24em;padding-left:.24em;font-size:15px}
 .names{margin:22px 0 20px;color:var(--ox);line-height:.92}
 .names .script{display:block;font-size:clamp(76px,22vw,124px)}
-.names i{display:block;font:italic 400 25px/1.6 "Cormorant Garamond","LXGW WenKai TC",serif;color:var(--soft)}
+.names i{display:block;font:italic 400 25px/1.6 "Cormorant Garamond","LXGW WenKai TC",serif;color:var(--soft)}html .names i{font:italic 400 clamp(34px,9vw,44px)/1.25 "Cormorant Garamond",serif!important}
 html[lang=zh-Hant] .names i{font-style:normal;font-size:18px}
 .inv .hair{width:56px;height:1px;background:var(--brass);margin:26px auto}
 .inv .when{font-size:clamp(21px,4.9vw,24px);line-height:1.7}
@@ -199,7 +199,7 @@ html[lang=zh-Hant] .inv .when{font-size:17px;letter-spacing:.14em;padding-left:.
 <section class="sheet vinecard inv rv" id="top">
   
   <p class="pre"><span class="en">Together with their families</span><span class="zh">在雙方家人的祝福下</span></p>
-  <h1 class="names"><span class="script">Danny</span><i><span class="en">and</span><span class="zh">與</span></i><span class="script">Ima</span></h1>
+  <h1 class="names"><span class="script">Danny</span><i>&amp;</i><span class="script">Ima</span></h1>
   <p class="pre"><span class="en">invite you to celebrate their wedding</span><span class="zh">誠摯邀請您參加我們的婚禮</span></p>
   <div class="hair"></div>
   <p class="when"><span class="en">Thursday, the twenty-fourth of June<br>two thousand twenty-seven<br>at six o'clock in the evening</span><span class="zh"><span class="nw">二〇二七年六月二十四日</span> <span class="nw">星期四</span><br>晚上六時</span></p>
@@ -256,42 +256,52 @@ html[lang=zh-Hant] .link{font-style:normal;font-size:16px;letter-spacing:.1em;pa
 
 <!-- SCHEDULE -->
 <style>
-.evescene{--veil:linear-gradient(rgba(20,4,8,.15),rgba(20,4,8,.35) 55%,#0b0304);min-height:78svh;align-content:center}
-.evehead{color:var(--cream);margin:0;font-size:clamp(40px,10vw,60px);text-shadow:0 2px 18px rgba(0,0,0,.55)}
-html[lang=zh-Hant] .evehead{font-size:clamp(30px,8vw,42px)}
-.glass{position:relative;justify-self:stretch;margin:calc(-1*clamp(64px,11vw,112px)) -16px 0;background:#0b0304;color:var(--cream);text-align:center}
-.gstage{position:relative;padding:0 20px 60px;overflow:hidden}
-#gcv{display:block;height:min(78svh,720px);width:auto;max-width:none;margin:0 auto;position:relative;left:50%;transform:translateX(-50%)}
-.gitems{list-style:none;margin:0;padding:0}
-.gitems li{padding:14px 0;border-top:1px solid rgba(239,232,214,.2)}.gitems li:first-child{border-top:0}
-.gitems time{display:block;font:italic 400 23px/1.2 "Cormorant Garamond",serif;opacity:.85;margin-bottom:2px}
-.gitems b{display:block;font:400 clamp(28px,7.6vw,40px)/1.2 "Cormorant Garamond","LXGW WenKai TC",serif;text-wrap:balance}
-html[lang=zh-Hant] .gitems b{font-size:clamp(22px,6vw,30px);letter-spacing:.16em;padding-left:.16em}
-.gitems small{display:block;margin-top:14px;font-size:16px;font-style:italic;opacity:.6;text-wrap:balance}
-html[lang=zh-Hant] .gitems small{font-style:normal;font-size:13px}
-.glass.live{height:400svh}
-.glass.live .gstage{position:sticky;top:0;height:100svh;padding:0}
-.glass.live #gcv{position:absolute;top:0;left:50%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.glass.live .gitems li{position:absolute;left:0;right:0;bottom:max(7svh,34px);padding:0 22px;border:0;opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
-.glass.live .gitems li.on{opacity:1;transform:none}
-.glass.live .gitems small{position:absolute;left:22px;right:22px;top:100%;margin-top:6px;font-size:14px}
-.glass.live .gitems li:last-child{bottom:max(11svh,60px)}
-@media (min-aspect-ratio:1/1){.glass.live #gcv{height:122%;top:-13%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}.glass.live .gitems li{bottom:max(5svh,26px)}.glass.live .gitems li:last-child{bottom:max(8svh,48px)}}
+.glass{position:relative;justify-self:stretch;margin:0 -16px;background:#1d140d;color:var(--cream);text-align:center;overflow:hidden;isolation:isolate}
+.gbg{position:absolute;inset:-40px;z-index:-1;background:url(img/g/000.webp) center/cover no-repeat;filter:blur(28px) brightness(.55);transform:scale(1.1)}
+.gstage{position:relative;width:min(100%,calc(94svh*9/16),560px);margin:0 auto;aspect-ratio:9/16}
+#gcv{display:block;position:absolute;inset:0;width:100%;height:100%}
+.evehead{position:absolute;left:0;right:0;top:7.5%;margin:0;color:var(--cream);font-size:clamp(38px,10vw,56px);text-shadow:0 2px 16px rgba(0,0,0,.7),0 0 34px rgba(0,0,0,.45)}
+html[lang=zh-Hant] .evehead{font-size:clamp(28px,7.6vw,40px)}
+.gpanel{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 14px;background:linear-gradient(rgba(20,12,7,0),rgba(20,12,7,.62) 26%,rgba(20,12,7,.82))}
+.gitems{list-style:none;margin:0;padding:0;position:relative;height:46px}
+.gitems li{position:absolute;inset:0;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.gitems li.on{opacity:1;transform:none}
+.gitems time{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);font:italic 400 21px/1.15 "Cormorant Garamond",serif;opacity:.85}
+.gitems b{display:block;font:400 clamp(26px,7.2vw,36px)/1.2 "Cormorant Garamond","LXGW WenKai TC",serif;white-space:nowrap}
+html[lang=zh-Hant] .gitems b{font-size:clamp(22px,6vw,28px);letter-spacing:.16em;padding-left:.16em}
+.gline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin-top:8px}
+.gline::before{content:"";position:absolute;left:10%;right:10%;top:15px;height:1px;background:rgba(239,232,214,.45)}
+.gline button{position:relative;appearance:none;-webkit-appearance:none;border:0;background:none;color:inherit;cursor:pointer;padding:8px 0 6px;min-height:56px;font:400 17px/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums;-webkit-tap-highlight-color:transparent}
+.gline button i{display:block;width:13px;height:13px;margin:0 auto 9px;border-radius:50%;border:1px solid var(--cream);background:#2a1a10;transition:transform .3s ease,background .3s ease,box-shadow .3s ease}
+.gline button span{opacity:.72;transition:opacity .3s ease}
+.gline button.on i{background:#8d1b2c;transform:scale(1.35);box-shadow:0 0 0 4px rgba(141,27,44,.28)}
+.gline button.on span{opacity:1}
+.gline button:focus-visible{outline:2px solid var(--cream);outline-offset:-2px;border-radius:6px}
+.gpanel small{display:block;margin-top:8px;font-size:14px;font-style:italic;opacity:.6;text-wrap:balance}
+html[lang=zh-Hant] .gpanel small{font-style:normal;font-size:12px}
 </style>
-<section class="scene evescene" id="schedule">
-<div class="bg"><img loading="lazy" decoding="async" data-src="img/arch.webp" alt="Oil painting of an ivy-covered stone archway and garden gate" style="object-position:center"><video muted loop playsinline preload="none" data-src="img/arch.mp4" style="object-position:center"></video></div>
-<h2 class="evehead rv"><span class="en">The evening</span><span class="zh">當晚流程</span></h2>
-</section>
-<section class="glass" id="glass" aria-label="Schedule">
-<div class="gstage">
-  <canvas id="gcv" width="720" height="1280" aria-hidden="true"></canvas>
-  <ol class="gitems">
+<section class="glass" id="schedule" aria-label="Schedule">
+<div class="gbg" aria-hidden="true"></div>
+<div class="gstage" id="glass">
+  <canvas id="gcv" width="720" height="1280" role="img" aria-label="A glass of red wine in front of the garden archway"></canvas>
+  <h2 class="evehead"><span class="en">The evening</span><span class="zh">當晚流程</span></h2>
+  <div class="gpanel">
+  <ol class="gitems" aria-live="polite">
     <li class="on"><time>6:00</time><b><span class="en">Ceremony on the lawn</span><span class="zh">草坪證婚</span></b></li>
     <li><time>6:30</time><b><span class="en">Wine and company</span><span class="zh">美酒與相聚</span></b></li>
     <li><time>7:30</time><b><span class="en">Dinner</span><span class="zh">晚宴</span></b></li>
     <li><time>9:00</time><b><span class="en">Toasts and cake</span><span class="zh">敬酒與蛋糕</span></b></li>
-    <li><time>11:00</time><b><span class="en">Goodnight</span><span class="zh">晚安</span></b><small><span class="en">Times may shift a little; we'll keep this page current.</span><span class="zh">時間可能微調，會在此頁更新。</span></small></li>
+    <li><time>11:00</time><b><span class="en">Goodnight</span><span class="zh">晚安</span></b></li>
   </ol>
+  <div class="gline" role="group" aria-label="Timeline">
+    <button type="button" data-i="0" aria-pressed="true" class="on"><i></i><span>6:00</span></button>
+    <button type="button" data-i="1" aria-pressed="false"><i></i><span>6:30</span></button>
+    <button type="button" data-i="2" aria-pressed="false"><i></i><span>7:30</span></button>
+    <button type="button" data-i="3" aria-pressed="false"><i></i><span>9:00</span></button>
+    <button type="button" data-i="4" aria-pressed="false"><i></i><span>11:00</span></button>
+  </div>
+  <small><span class="en">Tap a time. Times may shift a little; we'll keep this page current.</span><span class="zh">點選時間查看流程。時間可能微調，會在此頁更新。</span></small>
+  </div>
 </div>
 </section>
 
@@ -518,23 +528,20 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
 
 (() => {
   const sec = document.getElementById('glass'); if (!sec) return;
-  const cv = document.getElementById('gcv'), cx = cv.getContext('2d'), items = [...sec.querySelectorAll('.gitems li')];
-  const N = 61, frames = new Array(N); let want = 0, shown = -1, started = false;
+  const cv = document.getElementById('gcv'), cx = cv.getContext('2d'), items = [...sec.querySelectorAll('.gitems li')], btns = [...sec.querySelectorAll('.gline button')];
+  const N = 61, frames = new Array(N), still = matchMedia('(prefers-reduced-motion: reduce)').matches; let cur = 0, target = 0, shown = -1, timer = 0;
   const draw = () => { let i = -1;
-    for (let d = 0; d < N; d++) { const a = frames[want - d], b = frames[want + d]; if (a && a.ok) { i = want - d; break; } if (b && b.ok) { i = want + d; break; } }
+    for (let d = 0; d < N; d++) { const a = frames[cur - d], b = frames[cur + d]; if (a && a.ok) { i = cur - d; break; } if (b && b.ok) { i = cur + d; break; } }
     if (i < 0 || i === shown) return; shown = i; cx.drawImage(frames[i], 0, 0, cv.width, cv.height); };
   const load = (i) => { if (frames[i]) return; const im = new Image(); im.decoding = 'async'; im.onload = () => { im.ok = true; draw(); }; im.src = 'img/g/' + String(i).padStart(3, '0') + '.webp'; frames[i] = im; };
-  if (!('IntersectionObserver' in window)) { load(0); return; }
-  new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { load(0); o.disconnect(); } }, { rootMargin: '200% 0px' }).observe(sec);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  sec.classList.add('live');
-  new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { if (!started) { started = true; for (let i = 1; i < N; i++) load(i); } o.disconnect(); } }, { rootMargin: '150% 0px' }).observe(sec);
-  let q = false;
-  const upd = () => { q = false; const r = sec.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight), p = Math.max(0, Math.min(1, -r.top / span));
-    const k = Math.min(items.length - 1, Math.floor(p * items.length)); items.forEach((li, j) => li.classList.toggle('on', j === k));
-    want = Math.round(Math.max(0, Math.min(1, (p - 0.03) / 0.9)) * (N - 1)); draw(); };
-  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(upd); } }, { passive: true });
-  addEventListener('resize', upd); upd();
+  const loadAll = () => { for (let i = 0; i < N; i++) load(i); };
+  if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { load(0); setTimeout(loadAll, 300); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe(sec); else loadAll();
+  const step = () => { if (cur === target) { clearInterval(timer); timer = 0; return; } cur += Math.sign(target - cur); draw(); };
+  const go = (k) => { items.forEach((li, j) => li.classList.toggle('on', j === k)); btns.forEach((b, j) => { b.classList.toggle('on', j === k); b.setAttribute('aria-pressed', String(j === k)); });
+    loadAll(); target = Math.round(k * (N - 1) / (btns.length - 1));
+    if (still) { cur = target; draw(); return; }
+    if (!timer) timer = setInterval(step, 34); };
+  btns.forEach((b, k) => b.addEventListener('click', () => go(k)));
 })();
 </script>
 </body>
