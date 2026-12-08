@@ -379,8 +379,6 @@ html[lang=zh-Hant] .send{font-style:normal;font-size:17px;letter-spacing:.3em;te
     <p class="hide"><label>Leave empty <input name="bot-field"></label></p>
     <div class="f"><label for="name"><span class="en">Your name</span><span class="zh">姓名</span></label>
       <input type="text" id="name" name="name" required autocomplete="name"></div>
-    <div class="f"><label for="contact"><span class="en">Email, phone or LINE ID</span><span class="zh">Email、電話或 LINE ID</span></label>
-      <input type="text" id="contact" name="contact" required></div>
     <fieldset class="f"><legend><span class="en">Will you join us?</span><span class="zh">是否出席</span></legend>
       <div class="choice">
         <label><input type="radio" name="attending" value="Yes 欣然出席" required><span><span class="en">Accepts with pleasure</span><span class="zh">欣然出席</span></span></label>
@@ -391,8 +389,6 @@ html[lang=zh-Hant] .send{font-style:normal;font-size:17px;letter-spacing:.3em;te
         <select id="guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
       <div class="f"><label for="others"><span class="en">Names of those coming with you</span><span class="zh">同行賓客姓名</span></label>
         <input type="text" id="others" name="guest_names"></div>
-      <div class="f"><label for="diet"><span class="en">Dietary needs or allergies</span><span class="zh">飲食需求或過敏</span></label>
-        <input type="text" id="diet" name="dietary"></div>
     </div>
     <div class="f"><label for="note"><span class="en">A note for the two of us</span><span class="zh">想對我們說的話</span></label>
       <textarea id="note" name="message"></textarea></div>
@@ -525,7 +521,7 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
       if (!fd.get('bot-field')) {
         const map = { name: 393170798, contact: 1798263595, attending: 1596395310, guests: 782513838, guest_names: 986194629, dietary: 678527079, message: 220419384 };
         const body = new URLSearchParams();
-        for (const k in map) body.append('entry.' + map[k], (fd.get(k) || '').toString());
+        for (const k in map) body.append('entry.' + map[k], (fd.get(k) || (k === 'contact' || k === 'dietary' ? '-' : '')).toString());
         await fetch('https://docs.google.com/forms/d/e/1FAIpQLSeBXCKKo3MQ13XZp7-W5xVYdHLlhtLHcYitqQtyjJpcZLaPRA/formResponse', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
       }
       form.classList.add('hide'); done.classList.remove('hide');
