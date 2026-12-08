@@ -210,7 +210,7 @@ html[lang=zh-Hant] .inv .when{font-size:17px;letter-spacing:.14em;padding-left:.
 
 <!-- COUNTDOWN -->
 <style>
-.countscene{--veil:linear-gradient(rgba(24,10,34,.5),rgba(24,10,34,.62));min-height:78svh;align-content:center}
+.countscene{--veil:linear-gradient(rgba(26,16,9,.5),rgba(26,16,9,.62));min-height:78svh;align-content:center}
 .count{color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.5);text-align:center;width:min(100%,560px)}
 .count h2{color:var(--cream);margin-bottom:26px}
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -221,7 +221,7 @@ html[lang=zh-Hant] .inv .when{font-size:17px;letter-spacing:.14em;padding-left:.
 html[lang=zh-Hant] .cd span{font-style:normal;font-size:14px;letter-spacing:.2em;padding-left:.2em}
 </style>
 <section class="scene countscene" id="count">
-<div class="bg"><img loading="lazy" decoding="async" data-src="img/court.webp" alt="Oil painting of the winery courtyard at dusk with string lights and a fountain" style="object-position:center"><video muted loop playsinline preload="none" data-src="img/court.mp4" style="object-position:center"></video></div>
+<div class="bg"><img loading="lazy" decoding="async" data-src="img/arch.webp" alt="Oil painting of a vine-covered stone archway with an open wooden door and a lantern" style="object-position:center"><video muted loop playsinline preload="none" data-src="img/arch.mp4" style="object-position:center"></video></div>
 <div class="count rv">
   <h2><span class="en">Until we say I do</span><span class="zh">距離婚禮還有</span></h2>
   <div class="cd">
@@ -257,12 +257,12 @@ html[lang=zh-Hant] .link{font-style:normal;font-size:16px;letter-spacing:.1em;pa
 <!-- SCHEDULE -->
 <style>
 .glass{position:relative;justify-self:stretch;margin:0 -16px;background:#1d140d;color:var(--cream);text-align:center;overflow:hidden;isolation:isolate}
-.gbg{position:absolute;inset:-40px;z-index:-1;background:url(img/g/000.webp) center/cover no-repeat;filter:blur(28px) brightness(.55);transform:scale(1.1)}
-.gstage{position:relative;width:min(100%,calc(94svh*9/16),560px);margin:0 auto;aspect-ratio:9/16}
-#gcv{display:block;position:absolute;inset:0;width:100%;height:100%}
+.gbg{position:absolute;inset:-40px;z-index:-1;background:url(img/g3/000.webp) center/cover no-repeat;filter:blur(28px) brightness(.55);transform:scale(1.1)}
+.gstage{position:relative;width:min(100%,calc(94svh*9/17),560px);margin:0 auto;aspect-ratio:9/17;background:#140c07}
+#gcv{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:9/16}
 .evehead{position:absolute;left:0;right:0;top:7.5%;margin:0;color:var(--cream);font-size:clamp(38px,10vw,56px);text-shadow:0 2px 16px rgba(0,0,0,.7),0 0 34px rgba(0,0,0,.45)}
 html[lang=zh-Hant] .evehead{font-size:clamp(28px,7.6vw,40px)}
-.gpanel{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 14px;background:linear-gradient(rgba(20,12,7,0),rgba(20,12,7,.62) 26%,rgba(20,12,7,.82))}
+.gpanel{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 14px;background:linear-gradient(rgba(20,12,7,0),rgba(20,12,7,.66) 24%,rgba(20,12,7,.9) 50%,#140c07 68%)}
 .gitems{list-style:none;margin:0;padding:0;position:relative;height:46px}
 .gitems li{position:absolute;inset:0;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
 .gitems li.on{opacity:1;transform:none}
@@ -283,7 +283,7 @@ html[lang=zh-Hant] .gpanel small{font-style:normal;font-size:12px}
 <section class="glass" id="schedule" aria-label="Schedule">
 <div class="gbg" aria-hidden="true"></div>
 <div class="gstage" id="glass">
-  <canvas id="gcv" width="720" height="1280" role="img" aria-label="A glass of red wine in front of the garden archway"></canvas>
+  <canvas id="gcv" width="720" height="1280" role="img" aria-label="A glass of red wine on a white linen table in the winery courtyard at dusk"></canvas>
   <h2 class="evehead"><span class="en">The evening</span><span class="zh">當晚流程</span></h2>
   <div class="gpanel">
   <ol class="gitems" aria-live="polite">
@@ -533,7 +533,7 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
   const draw = () => { let i = -1;
     for (let d = 0; d < N; d++) { const a = frames[cur - d], b = frames[cur + d]; if (a && a.ok) { i = cur - d; break; } if (b && b.ok) { i = cur + d; break; } }
     if (i < 0 || i === shown) return; shown = i; cx.drawImage(frames[i], 0, 0, cv.width, cv.height); };
-  const load = (i) => { if (frames[i]) return; const im = new Image(); im.decoding = 'async'; im.onload = () => { im.ok = true; draw(); }; im.src = 'img/g/' + String(i).padStart(3, '0') + '.webp'; frames[i] = im; };
+  const load = (i) => { if (frames[i]) return; const im = new Image(); im.decoding = 'async'; im.onload = () => { im.ok = true; draw(); }; im.src = 'img/g3/' + String(i).padStart(3, '0') + '.webp'; frames[i] = im; };
   const loadAll = () => { for (let i = 0; i < N; i++) load(i); };
   if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { load(0); setTimeout(loadAll, 300); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe(sec); else loadAll();
   const step = () => { if (cur === target) { clearInterval(timer); timer = 0; return; } cur += Math.sign(target - cur); draw(); };
