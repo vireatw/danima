@@ -167,6 +167,7 @@ body:not(.locked) .hero .vines{opacity:1}
 @keyframes grape{0%,100%{transform:rotate(calc(var(--a)*-1))}50%{transform:rotate(var(--a))}}
 @media (prefers-reduced-motion:reduce){.vine,.vine .p{animation:none}}
 .nw{white-space:nowrap}.hero p,.sheet p,.sheet h2,.scene h2,.scene p,.know h2,footer p{text-wrap:balance}
+.oilpic{position:relative;aspect-ratio:1024/688;overflow:hidden;background:#d9cfc0;margin-bottom:26px;border:8px solid var(--paper);box-shadow:0 14px 30px -14px rgba(70,45,25,.45)}.oilpic img,.oilpic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.oilpic video{opacity:0;transition:opacity 1.2s ease}.oilpic video.on{opacity:1}
 .sheet::after{content:"";position:absolute;inset:0;background:url(img/paper.webp) 0 0/300px auto;mix-blend-mode:overlay;pointer-events:none;z-index:-1}.sheet{isolation:isolate}
 .hero p{margin:0}
 .hero .pre{font-style:italic;font-size:22px;color:var(--soft)}
@@ -271,7 +272,7 @@ html[lang=zh-Hant] .eve b{font-size:20px;letter-spacing:.16em;padding-left:.16em
 html[lang=zh-Hant] .eve small{font-style:normal;font-size:13px}
 </style>
 <section class="scene evescene" id="schedule">
-<div class="bg"><img src="img/arch.webp" alt="Oil painting of an ivy-covered stone archway and garden gate" style="object-position:center"></div>
+<div class="bg"><img src="img/arch.webp" alt="Oil painting of an ivy-covered stone archway and garden gate" style="object-position:center"><video muted loop playsinline preload="none" data-src="img/arch.mp4" style="object-position:center"></video></div>
 <div class="sheet eve rv">
   <h2><span class="en">The evening</span><span class="zh">當晚流程</span></h2>
   <ol>
@@ -295,7 +296,7 @@ html[lang=zh-Hant] .know h3{font-style:normal;font-size:18px;letter-spacing:.16e
 .know p{margin:0;opacity:.9}
 </style>
 <section class="know rv" id="know">
-  <img class="oil" src="img/parterre.webp" width="1024" height="688" alt="Oil painting of the formal garden with boxwood hedges, a fountain and olive trees" loading="lazy" onerror="this.remove()">
+  <div class="oilpic"><img src="img/parterre.webp" width="1024" height="688" alt="Oil painting of the formal garden with boxwood hedges, a fountain and olive trees" loading="lazy"><video muted loop playsinline preload="none" data-src="img/parterre.mp4"></video></div>
   <h2><span class="en">A few notes</span><span class="zh">貼心提醒</span></h2>
   <div><h3><span class="en">What to wear</span><span class="zh">服裝</span></h3>
     <p><span class="en">Garden formal. The ceremony is on grass, so block heels or flats will serve you better than stilettos.</span><span class="zh">花園正式風格。儀式在草坪上舉行，建議穿粗跟鞋或平底鞋。</span></p></div>
