@@ -65,6 +65,17 @@ a{color:inherit}
 .snd.show{display:flex}.snd:focus-visible{outline:2px solid var(--ox);outline-offset:3px}
 .snd svg{width:20px;height:20px;display:block}.snd .off{display:none}.snd.muted .off{display:block}.snd.muted .on{display:none}
 </style>
+<style>
+button.snd,button.lang{--gt:rgba(255,255,255,.16);--gi:#fff;border:0;color:var(--gi);background:linear-gradient(135deg,rgba(255,255,255,.34),var(--gt) 42%,rgba(255,255,255,.2));-webkit-backdrop-filter:blur(16px) saturate(190%) brightness(1.08);backdrop-filter:blur(16px) saturate(190%) brightness(1.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),inset 0 1.5px 1px rgba(255,255,255,.85),inset 0 -1.5px 1.5px rgba(255,255,255,.22),inset 0 -8px 14px -8px rgba(255,255,255,.28),inset 0 10px 14px -12px rgba(255,255,255,.5),0 10px 24px -6px rgba(30,10,8,.38),0 2px 5px rgba(30,10,8,.22);text-shadow:0 1px 2px rgba(20,8,6,.45);overflow:hidden;transition:color .35s ease,background .35s ease,box-shadow .35s ease,transform .18s ease;-webkit-tap-highlight-color:transparent}
+button.snd svg{filter:drop-shadow(0 1px 1.5px rgba(20,8,6,.45))}
+button.snd::before,button.lang::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 90% at 18% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 46%),radial-gradient(90% 70% at 88% 108%,rgba(255,255,255,.3),rgba(255,255,255,0) 55%);mix-blend-mode:screen}
+button.lang{position:fixed}
+button.snd:active,button.lang:active{transform:scale(.94)}
+button.snd.lite,button.lang.lite{--gt:rgba(255,255,255,.3);--gi:#2b2219;text-shadow:0 1px 0 rgba(255,255,255,.55);background:linear-gradient(135deg,rgba(255,255,255,.62),var(--gt) 45%,rgba(255,255,255,.4));box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1.5px 1.5px rgba(255,255,255,.4),inset 0 -8px 14px -8px rgba(120,95,60,.12),0 10px 24px -8px rgba(70,45,25,.3),0 2px 5px rgba(70,45,25,.16)}
+button.snd.lite svg{filter:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){button.snd,button.lang{background:rgba(90,60,55,.72)}button.snd.lite,button.lang.lite{background:rgba(243,238,226,.94)}}
+@media (prefers-reduced-transparency:reduce){button.snd,button.lang{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(90,60,55,.86)}button.snd.lite,button.lang.lite{background:rgba(243,238,226,.96)}}
+</style>
 </head>
 <body class="locked">
 
@@ -474,6 +485,11 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
     envv.play().catch(finish);
   });
 
+
+  { const gb = [document.getElementById('snd'), document.getElementById('lang')]; let gq = 0;
+    const tone = () => { gq = 0; for (const b of gb) { const r = b.getBoundingClientRect(); if (!r.width) continue; const els = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2); const dark = els.some((e) => e !== b && !b.contains(e) && e.matches && (e.matches('#env:not(.open)') || e.closest('.scene,.glass,footer'))); b.classList.toggle('lite', !dark); } };
+    const ask = () => { if (!gq) gq = requestAnimationFrame(tone); };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); setInterval(tone, 1200); tone(); }
   const rvo = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); rvo.unobserve(e.target); } }, { threshold: 0.12 });
   document.querySelectorAll('.rv').forEach((el) => rvo.observe(el));
 
