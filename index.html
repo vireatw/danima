@@ -377,6 +377,50 @@ html[lang=zh-Hant] .know h3{font-style:normal;font-size:18px;letter-spacing:.16e
     <p><span class="en">San Francisco (SFO) is the nearest major airport, with direct flights from Taiwan. St. Helena, where the dinner is held, is about a two-hour drive from downtown San Francisco. June is peak season, so if you need a place to stay, please book early.</span><span class="zh">最近的大機場為舊金山 SFO，台灣可直飛。舊金山市區開車到晚宴所在地 St. Helena 約兩小時。六月是旺季，若需住宿請提早預訂。</span></p></div>
 </section>
 
+<style>
+.stay{width:min(100%,520px);color:var(--ink);text-align:center}
+.stay h2{color:var(--ox)}
+.stay .lead{margin:6px 0 20px;opacity:.9;text-wrap:balance}
+.map{position:relative;aspect-ratio:880/1168;background:#d9cfc0 url(img/map.webp) center/cover;overflow:hidden;box-shadow:0 14px 30px -16px rgba(70,45,25,.5)}
+.map svg.rd{position:absolute;inset:0;width:100%;height:100%}
+.map .lab{position:absolute;font:italic 500 14px/1 "Cormorant Garamond","LXGW WenKai TC",serif;color:#4a3f33;text-shadow:0 0 4px #f4eee1,0 0 8px #f4eee1;white-space:nowrap;pointer-events:none}
+.map .town{font:500 15px/1 "Cormorant Garamond","LXGW WenKai TC",serif;letter-spacing:.22em;text-transform:uppercase}
+.mpin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1.5px solid #f6f0e2;background:#5a6b47;color:#fff;font:600 15px/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums;cursor:pointer;padding:0;box-shadow:0 3px 8px rgba(40,25,10,.45);transition:transform .2s ease,background .2s ease;-webkit-tap-highlight-color:transparent}
+.mpin::after{content:"";position:absolute;inset:-8px}
+.mpin.on{background:var(--ox);transform:scale(1.25);z-index:3}
+.mpin.win{width:46px;height:46px;margin:-23px 0 0 -23px;border:0;background:none;box-shadow:none;filter:drop-shadow(0 4px 6px rgba(40,10,10,.5));z-index:2}
+.mpin.win svg{width:100%;height:100%;display:block}
+.mpin.win.on{background:none;transform:scale(1.15)}
+.mpin:focus-visible{outline:2px solid var(--ox);outline-offset:3px}
+.mcard{position:relative;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#f6f0e2;box-shadow:0 8px 20px -12px rgba(40,25,10,.5);text-align:left}
+.mcard b{font:500 19px/1.2 "Cormorant Garamond","LXGW WenKai TC",serif;color:var(--ox)}
+.mcard small{display:block;font-size:13px;opacity:.75;margin-top:2px}
+.mcard a{flex:none;font:500 14px/1 "Cormorant Garamond","LXGW WenKai TC",serif;letter-spacing:.08em;color:#fff;background:var(--ox);padding:11px 13px;text-decoration:none;white-space:nowrap}
+.stay ol{list-style:none;margin:18px 0 0;padding:0;text-align:left}
+.stay li{border-top:1px solid rgba(39,35,28,.18)}
+.stay li a{display:flex;align-items:center;gap:12px;padding:13px 2px;min-height:44px;box-sizing:border-box;color:inherit;text-decoration:none}
+.stay li b{flex:none;width:26px;height:26px;border-radius:50%;background:#5a6b47;color:#fff;font:600 14px/26px "Cormorant Garamond",serif;text-align:center;font-variant-numeric:lining-nums}
+.stay li span{flex:1}
+.stay li i{font-style:normal;font-size:14px;color:var(--ox);border-bottom:1px solid currentColor;white-space:nowrap}
+.stay li i span{flex:none}
+.stay .fine{font-size:13px;opacity:.65;margin-top:14px;text-wrap:balance}
+</style>
+<section class="stay rv" id="stay">
+  <h2><span class="en">Where to stay</span><span class="zh">住宿地圖</span></h2>
+  <p class="lead"><span class="en">Hotels near the winery in St. Helena. Tap a number on the map, or a name in the list, to open it in Google Maps.</span><span class="zh">酒莊附近、聖海倫娜的飯店。點地圖上的數字或下方名稱，即可在 Google 地圖開啟。</span></p>
+  <div class="map" id="map">
+    <svg class="rd" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-4.7 13.6 L15.4 31.4 L30.3 43.6 L40.8 54.1 L59.2 68.2 L66.8 74.5 L78.7 85.2 L94.8 97.7 L104.3 104.5" fill="none" stroke="#f6f0e2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity=".9" style="stroke-width:5px"/><path d="M-4.7 13.6 L15.4 31.4 L30.3 43.6 L40.8 54.1 L59.2 68.2 L66.8 74.5 L78.7 85.2 L94.8 97.7 L104.3 104.5" fill="none" stroke="#8a6f4a" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:1.6px"/><path d="M14.2 -6.8 L33.2 13.6 L54.5 31.8 L73.5 50.0 L92.4 68.2 L104.3 81.8" fill="none" stroke="#f6f0e2" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".85" style="stroke-width:3.5px"/><path d="M14.2 -6.8 L33.2 13.6 L54.5 31.8 L73.5 50.0 L92.4 68.2 L104.3 81.8" fill="none" stroke="#8a6f4a" stroke-linecap="round" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" style="stroke-width:1.2px"/><path d="M35.5 50.0 L53.3 42.0 L54.5 31.8" fill="none" stroke="#f6f0e2" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".8" style="stroke-width:2.5px"/></svg>
+    <span class="lab town" style="left:5%;top:62%">St. Helena</span>
+    <span class="lab" style="left:76%;top:95%">Hwy 29</span>
+    <span class="lab" style="left:60%;top:36%">Silverado Trail</span>
+    <span class="lab" style="right:4%;top:3%">N ↑</span>
+    <button type="button" class="mpin win" style="left:80.6%;top:85.2%" data-n="V. Sattui Winery" data-u="https://www.google.com/maps/search/?api=1&query=V.+Sattui+Winery%2C+1111+White+Lane%2C+St.+Helena%2C+CA" aria-label="V. Sattui Winery"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#waxseal"/></svg></button><button type="button" class="mpin" style="left:60.4%;top:68.2%" data-n="Harvest Inn" data-u="https://www.google.com/maps/search/?api=1&query=Harvest+Inn%2C+St.+Helena%2C+CA" aria-label="Harvest Inn">1</button><button type="button" class="mpin" style="left:68.0%;top:74.5%" data-n="El Bonita Motel" data-u="https://www.google.com/maps/search/?api=1&query=El+Bonita+Motel%2C+St.+Helena%2C+CA" aria-label="El Bonita Motel">2</button><button type="button" class="mpin" style="left:41.5%;top:54.1%" data-n="Southbridge Napa Valley" data-u="https://www.google.com/maps/search/?api=1&query=Southbridge+Napa+Valley%2C+St.+Helena%2C+CA" aria-label="Southbridge Napa Valley">3</button><button type="button" class="mpin" style="left:33.6%;top:45.9%" data-n="Wydown Hotel" data-u="https://www.google.com/maps/search/?api=1&query=Wydown+Hotel%2C+St.+Helena%2C+CA" aria-label="Wydown Hotel">4</button><button type="button" class="mpin" style="left:25.6%;top:41.4%" data-n="Inn St. Helena" data-u="https://www.google.com/maps/search/?api=1&query=Inn+St.+Helena%2C+St.+Helena%2C+CA" aria-label="Inn St. Helena">5</button><button type="button" class="mpin" style="left:16.1%;top:31.4%" data-n="Alila Napa Valley" data-u="https://www.google.com/maps/search/?api=1&query=Alila+Napa+Valley%2C+St.+Helena%2C+CA" aria-label="Alila Napa Valley">6</button><button type="button" class="mpin" style="left:40.3%;top:11.4%" data-n="Meadowood Napa Valley" data-u="https://www.google.com/maps/search/?api=1&query=Meadowood+Napa+Valley%2C+St.+Helena%2C+CA" aria-label="Meadowood Napa Valley">7</button>
+  </div>
+  <div class="mcard" id="mcard"><div><b id="mname">V. Sattui Winery</b><small><span class="en">The wedding venue</span><span class="zh">婚禮會場</span></small></div><a id="mlink" href="https://www.google.com/maps/search/?api=1&query=V.+Sattui+Winery%2C+1111+White+Lane%2C+St.+Helena%2C+CA" target="_blank" rel="noopener"><span class="en">Open in Google Maps</span><span class="zh">開啟 Google 地圖</span></a></div>
+  <ol><li><a href="https://www.google.com/maps/search/?api=1&query=Harvest+Inn%2C+St.+Helena%2C+CA" target="_blank" rel="noopener"><b>1</b><span>Harvest Inn</span><i><span class="en">Google Maps</span><span class="zh">Google 地圖</span></i></a></li><li><a href="https://www.google.com/maps/search/?api=1&query=El+Bonita+Motel%2C+St.+Helena%2C+CA" target="_blank" rel="noopener"><b>2</b><span>El Bonita Motel</span><i><span class="en">Google Maps</span><span class="zh">Google 地圖</span></i></a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Southbridge+Napa+Valley%2C+St.+Helena%2C+CA" target="_blank" rel="noopener"><b>3</b><span>Southbridge Napa Valley</span><i><span class="en">Google Maps</span><span class="zh">Google 地圖</span></i></a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Wydown+Hotel%2C+St.+Helena%2C+CA" target="_blank" rel="noopener"><b>4</b><span>Wydown Hotel</span><i><span class="en">Google Maps</span><span class="zh">Google 地圖</span></i></a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Inn+St.+Helena%2C+St.+Helena%2C+CA" target="_blank" rel="noopener"><b>5</b><span>Inn St. Helena</span><i><span class="en">Google Maps</span><span class="zh">Google 地圖</span></i></a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Alila+Napa+Valley%2C+St.+Helena%2C+CA" target="_blank" rel="noopener"><b>6</b><span>Alila Napa Valley</span><i><span class="en">Google Maps</span><span class="zh">Google 地圖</span></i></a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Meadowood+Napa+Valley%2C+St.+Helena%2C+CA" target="_blank" rel="noopener"><b>7</b><span>Meadowood Napa Valley</span><i><span class="en">Google Maps</span><span class="zh">Google 地圖</span></i></a></li></ol>
+  <p class="fine"><span class="en">An illustrated map; positions are approximate. June is peak season, so please book early.</span><span class="zh">此為手繪示意圖，位置為大略標示。六月是旺季，請提早預訂。</span></p>
+</section>
+
 <!-- RSVP -->
 <style>
 .reply{text-align:left}
@@ -522,6 +566,9 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
     const tone = () => { gq = 0; for (const b of gb) { const r = b.getBoundingClientRect(); if (!r.width) continue; const els = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2); const dark = els.some((e) => e !== b && !b.contains(e) && e.matches && (e.matches('#env:not(.open)') || e.closest('.scene,.glass,footer'))); b.classList.toggle('lite', !dark); } };
     const ask = () => { if (!gq) gq = requestAnimationFrame(tone); };
     addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); setInterval(tone, 1200); tone(); }
+
+  { const pins = [...document.querySelectorAll('.mpin')], mn = document.getElementById('mname'), ml = document.getElementById('mlink'), sm = document.querySelector('#mcard small');
+    pins.forEach((b) => b.addEventListener('click', () => { pins.forEach((x) => x.classList.toggle('on', x === b)); mn.textContent = b.dataset.n; ml.href = b.dataset.u; sm.style.display = b.classList.contains('win') ? '' : 'none'; })); if (pins[0]) pins[0].classList.add('on'); }
   const rvo = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); rvo.unobserve(e.target); } }, { threshold: 0.12 });
   document.querySelectorAll('.rv').forEach((el) => rvo.observe(el));
 
