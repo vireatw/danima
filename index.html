@@ -114,6 +114,15 @@ html:not(.sealed) .sdn.show{opacity:1;visibility:visible;transition-delay:1.2s}
 </style>
 <style>
 header.hero .vx{position:absolute;pointer-events:none}
+/* even line lengths */
+p,small,li,h2,h3,legend,label,.f small{text-wrap:balance}
+.know p,.know li{text-align:justify;text-justify:inter-character;text-wrap:wrap!important;hyphens:auto;-webkit-hyphens:auto}
+html[lang=zh-Hant] .know p,html[lang=zh-Hant] .know li{line-break:strict}
+.know ul.dl li{text-align:left}
+.inv .intro,.stay .lead,.stay .fine,.replyscene .by,.gpanel small,.where p{text-align:justify;text-align-last:center;text-justify:inter-character;text-wrap:wrap!important;hyphens:auto;-webkit-hyphens:auto;margin-left:auto;margin-right:auto}
+.where .venue,.where .addr,.where h2,.where a{text-align:center;text-align-last:auto}
+.inv .intro{max-width:21em}html[lang=zh-Hant] .inv .intro{max-width:17em}
+
 .inv .intro{margin:18px auto 0;max-width:30em;font-size:17px;line-height:1.75;color:var(--soft);text-wrap:pretty}html[lang=zh-Hant] .inv .intro{font-size:16px;letter-spacing:.04em}
 .know ul.dl{margin:8px 0 0;padding-left:1.2em;text-align:left}.know ul.dl li{margin:4px 0}.know .aside{margin-top:10px;font-size:.92em;opacity:.8}
 .f label small,.f legend small{display:block;font-size:.78em;opacity:.7;font-weight:400;margin-top:2px;letter-spacing:0;text-transform:none}
@@ -727,6 +736,20 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
   const go = (k) => { items.forEach((li, j) => li.classList.toggle('on', j === k)); btns.forEach((b, j) => { b.classList.toggle('on', j === k); b.setAttribute('aria-pressed', String(j === k)); });
     target = 1 - k / (btns.length - 1); if (still) { f = target; draw(); return; } if (!raf) raf = requestAnimationFrame(tick); };
   btns.forEach((b, k) => b.addEventListener('click', () => go(k)));
+})();
+</script>
+<script>
+(() => {
+  const sel = '.inv .intro,.where p,.stay .lead,.stay .fine,.replyscene .by,.gpanel small,.inv .pre,.know h3';
+  const fit = () => { document.querySelectorAll(sel).forEach((e) => {
+    e.style.maxWidth = ''; e.style.marginLeft = e.style.marginRight = 'auto'; const full = e.getBoundingClientRect().width; if (!full) return;
+    const h = e.getBoundingClientRect().height, lh = parseFloat(getComputedStyle(e).lineHeight) || 20; if (h < lh * 1.6) return;
+    let lo = full * 0.45, hi = full;
+    for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; e.style.maxWidth = m + 'px'; if (e.getBoundingClientRect().height > h + 1) lo = m; else hi = m; }
+    e.style.maxWidth = Math.ceil(hi) + 'px'; }); };
+  let t = 0; const go = () => { clearTimeout(t); t = setTimeout(fit, 60); };
+  addEventListener('resize', go); new MutationObserver(go).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go); addEventListener('load', go); go();
 })();
 </script>
 </body>
