@@ -285,7 +285,7 @@ html[lang=zh-Hant] .inv .when{font-size:17px;letter-spacing:.14em;padding-left:.
 html[lang=zh-Hant] .cd span{font-style:normal;font-size:14px;letter-spacing:.2em;padding-left:.2em}
 </style>
 <section class="scene countscene" id="count">
-<div class="bg"><img class="t" loading="lazy" decoding="async" data-src="img/oil-tower.webp" alt="Impressionist oil painting of the winery’s stone tower with ceremony chairs on the lawn" style="object-position:center 30%"><video class="t" style="object-position:center 30%" muted loop playsinline preload="none" data-src="img/oil-tower.mp4"></video><img class="w" loading="lazy" decoding="async" data-src="img/oil-tower-w.webp" alt="" style="object-position:center 42%"><video class="w" style="object-position:center 42%" muted loop playsinline preload="none" data-src="img/oil-tower-w.mp4"></video></div>
+<div class="bg"><img class="t" loading="lazy" decoding="async" data-src="img/oil-tower.webp?4" alt="Impressionist oil painting of the winery’s stone tower with ceremony chairs on the lawn" style="object-position:center 30%"><video class="t" style="object-position:center 30%" muted loop playsinline preload="none" data-src="img/oil-tower.mp4?4"></video><img class="w" loading="lazy" decoding="async" data-src="img/oil-tower-w.webp?4" alt="" style="object-position:center 42%"><video class="w" style="object-position:center 42%" muted loop playsinline preload="none" data-src="img/oil-tower-w.mp4?4"></video></div>
 <div class="count rv">
   <h2><span class="en">Until we say I do</span><span class="zh">距離婚禮還有</span></h2>
   <div class="cd">
@@ -310,7 +310,7 @@ html[lang=zh-Hant] .link{font-style:normal;font-size:16px;letter-spacing:.1em;pa
 .link:hover{border-bottom-color:var(--ox)}.link:focus-visible{outline:2px solid var(--ox);outline-offset:4px}
 </style>
 <section class="sheet where rv" id="details">
-  <div class="pic"><img data-src="img/oil-venue.webp" alt="Impressionist oil painting of V. Sattui Winery among its flower gardens" loading="lazy"><video muted loop playsinline preload="none" data-src="img/oil-venue.mp4"></video></div>
+  <div class="pic"><img data-src="img/oil-venue.webp?4" alt="Impressionist oil painting of V. Sattui Winery among its flower gardens" loading="lazy"><video muted loop playsinline preload="none" data-src="img/oil-venue.mp4?4"></video></div>
   <h2><span class="en">The place</span><span class="zh">地點</span></h2>
   <p class="v">V. Sattui Winery</p>
   <p>1111 White Lane<br>St. Helena, CA 94574</p>
@@ -355,7 +355,7 @@ html[lang=zh-Hant] .gpanel small{font-style:normal;font-size:12px}
 <section class="glass" id="schedule" aria-label="Schedule">
 <div class="gbg" aria-hidden="true"></div>
 <div class="gstage" id="glass">
-  <div class="gview"><img id="gbv" alt="" decoding="async"><video class="gvid gt" aria-hidden="true" muted loop playsinline preload="none" data-src="img/oil-glass.mp4?3"></video><video class="gvid gw" aria-hidden="true" muted loop playsinline preload="none" data-src="img/oil-glass-w.mp4?3"></video><canvas id="gcv" width="720" height="1280" role="img" aria-label="An oil painting of a wine glass on a white linen table in the winery courtyard, the red wine going down as the evening goes on"></canvas>
+  <div class="gview"><img id="gbv" alt="" decoding="async"><video class="gvid gt" aria-hidden="true" muted loop playsinline preload="none" data-src="img/oil-glass.mp4?4"></video><video class="gvid gw" aria-hidden="true" muted loop playsinline preload="none" data-src="img/oil-glass-w.mp4?4"></video><canvas id="gcv" width="720" height="1280" role="img" aria-label="An oil painting of a wine glass on a white linen table in the winery courtyard, the red wine going down as the evening goes on"></canvas>
   <h2 class="evehead"><span class="en">The evening</span><span class="zh">當晚流程</span></h2></div>
   <div class="gpanel">
   <ol class="gitems" aria-live="polite">
@@ -387,7 +387,7 @@ html[lang=zh-Hant] .know h3{font-style:normal;font-size:18px;letter-spacing:.16e
 .know p{margin:0;opacity:.9}.know p+p{margin-top:10px}
 </style>
 <section class="know rv" id="know">
-  <div class="oilpic"><img data-src="img/oil-garden2.webp?3" width="960" height="720" alt="Impressionist oil painting of the formal garden with boxwood hedges, a fountain and olive trees" loading="lazy"><video muted loop playsinline preload="none" data-src="img/oil-garden.mp4?3"></video></div>
+  <div class="oilpic"><img data-src="img/oil-garden2.webp?4" width="960" height="720" alt="Impressionist oil painting of the formal garden with boxwood hedges, a fountain and olive trees" loading="lazy"><video muted loop playsinline preload="none" data-src="img/oil-garden.mp4?4"></video></div>
   <h2><span class="en">A few notes</span><span class="zh">貼心提醒</span></h2>
   <div><h3><span class="en">What to wear</span><span class="zh">服裝</span></h3>
     <p><span class="en">Outdoor garden formal. Ladies, a one-piece dress, please; gentlemen, a formal suit.</span><span class="zh">戶外花園正式風格。<br>女士請著 one piece 連身洋裝。<br>男士請著正式西裝套裝。</span></p></div>
@@ -708,7 +708,7 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
   const sec = document.getElementById('glass'); if (!sec) return;
   const cv = document.getElementById('gcv'), cx = cv.getContext('2d'), bg = document.getElementById('gbv'), items = [...sec.querySelectorAll('.gitems li')], btns = [...sec.querySelectorAll('.gline button')];
   const mq = matchMedia('(min-aspect-ratio: 7/10)'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const T = { W: 720, H: 1280, bg: 'img/oil-glass.webp?3', wine: 'img/oil-wine.webp?2', s: .94, x: 173.2, y: 442.4, top: 448, bot: 683 }, Wd = { W: 1280, H: 720, bg: 'img/oil-glass-w.webp?3', wine: 'img/oil-wine-w.webp?2', s: .93, x: 528.6, y: 230.2, top: 235.7, bot: 394.8 };
+  const T = { W: 720, H: 1280, bg: 'img/oil-glass.webp?4', wine: 'img/oil-wine.webp?2', s: .94, x: 173.2, y: 442.4, top: 448, bot: 683 }, Wd = { W: 1280, H: 720, bg: 'img/oil-glass-w.webp?4', wine: 'img/oil-wine-w.webp?2', s: .93, x: 528.6, y: 230.2, top: 235.7, bot: 394.8 };
   let g = T, wine = null, seen = false, f = 1, target = 1, raf = 0;
   const draw = () => { cx.clearRect(0, 0, g.W, g.H); if (!wine || !wine.ok || f <= 0.001) return; const y = g.bot - f * (g.bot - g.top);
     cx.save(); cx.beginPath(); cx.rect(0, y, g.W, g.H - y); cx.clip(); cx.drawImage(wine, g.x, g.y, wine.naturalWidth * g.s, wine.naturalHeight * g.s);
