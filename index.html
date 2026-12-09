@@ -103,6 +103,15 @@ header.hero .vine.tl{width:min(40%,300px)}header.hero .vine.tr{width:min(35%,265
 .hero .lname.script{font:400 clamp(60px,18.5vw,92px)/.98 "Pinyon Script",cursive;letter-spacing:0;padding-left:0;text-transform:none;color:var(--ox);margin:0 0 10px;white-space:normal}
 .hero .lname.script span{display:block;font:inherit;color:inherit;margin:0;letter-spacing:0}.hero .lname.script .amp{font-size:.4em;line-height:1.35;color:var(--soft)}.hero .lname.script{-webkit-text-stroke:.011em currentColor;paint-order:stroke fill}.hero .lname.script .amp{-webkit-text-stroke:.014em currentColor}.hero .lname.script span:last-child{transform:translateX(-.1em)}
 </style>
+<style>
+.sdn{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);z-index:55;width:38px;height:38px;padding:0;border:0;border-radius:50%;cursor:pointer;color:#2b2219;background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.3) 45%,rgba(255,255,255,.4));-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1.5px 1px rgba(255,255,255,.95),0 8px 18px -8px rgba(70,45,25,.4);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;-webkit-tap-highlight-color:transparent}
+@media (hover:hover) and (pointer:fine){.sdn{right:auto;left:50%;margin-left:-19px;bottom:26px}}
+.sdn svg{width:18px;height:18px;animation:sdn 1.8s ease-in-out infinite}
+@keyframes sdn{0%,100%{transform:translateY(-3px);opacity:.55}50%{transform:translateY(3px);opacity:1}}
+html:not(.sealed) .sdn.show{opacity:1;visibility:visible;transition-delay:1.2s}
+.sdn:focus-visible{outline:2px solid var(--ox);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.sdn svg{animation:none}}
+</style>
 </head>
 <body class="locked">
 
@@ -129,6 +138,7 @@ header.hero .vine.tl{width:min(40%,300px)}header.hero .vine.tr{width:min(35%,265
 
 <button class="snd" id="snd" type="button" aria-label="Music on or off 音樂開關" aria-pressed="true"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg></button>
 <audio id="bgm" loop preload="none" src="img/music3.mp3"></audio>
+<button class="sdn show" id="sdn" type="button" aria-label="Scroll down 向下捲動"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <button class="lang" id="lang" type="button" aria-label="Switch language"><span class="zh">English</span><span class="en">中文</span></button>
 <style>
 .lang{position:fixed;top:12px;right:12px;z-index:60;height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(165,140,88,.7);background:rgba(243,238,226,.94);color:var(--ink);font:400 15px "Cormorant Garamond","LXGW WenKai TC",serif;cursor:pointer}
@@ -615,6 +625,9 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
     pop.addEventListener('click', (e) => e.stopPropagation()); document.getElementById('mx').addEventListener('click', close);
     map.addEventListener('click', close); document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cur) { const b = cur; close(); b.focus(); } });
     addEventListener('resize', () => { if (cur) { const b = cur; cur = null; open(b); } }); }
+
+  { const sd = document.getElementById('sdn'); const off = () => { if (scrollY > 40) { sd.classList.remove('show'); removeEventListener('scroll', off); } };
+    addEventListener('scroll', off, { passive: true }); sd.addEventListener('click', () => { const t = document.getElementById('top'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); }
   const rvo = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); rvo.unobserve(e.target); } }, { threshold: 0.12 });
   document.querySelectorAll('.rv').forEach((el) => rvo.observe(el));
 
