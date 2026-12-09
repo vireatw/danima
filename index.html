@@ -354,7 +354,7 @@ html[lang=zh-Hant] .gpanel small{font-style:normal;font-size:12px}
 <section class="glass" id="schedule" aria-label="Schedule">
 <div class="gbg" aria-hidden="true"></div>
 <div class="gstage" id="glass">
-  <div class="gview"><img id="gbv" alt="" decoding="async"><canvas id="gcv" width="752" height="1344" role="img" aria-label="An oil painting of a wine glass on a white linen table in the winery courtyard, filling with red wine as the evening goes on"></canvas><i class="lux" aria-hidden="true"></i>
+  <div class="gview"><img id="gbv" alt="" decoding="async"><canvas id="gcv" width="752" height="1344" role="img" aria-label="An oil painting of a wine glass on a white linen table in the winery courtyard, the red wine going down as the evening goes on"></canvas><i class="lux" aria-hidden="true"></i>
   <h2 class="evehead"><span class="en">The evening</span><span class="zh">當晚流程</span></h2></div>
   <div class="gpanel">
   <ol class="gitems" aria-live="polite">
@@ -707,8 +707,8 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
   const sec = document.getElementById('glass'); if (!sec) return;
   const cv = document.getElementById('gcv'), cx = cv.getContext('2d'), bg = document.getElementById('gbv'), items = [...sec.querySelectorAll('.gitems li')], btns = [...sec.querySelectorAll('.gline button')];
   const mq = matchMedia('(min-aspect-ratio: 7/10)'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const T = { W: 752, H: 1344, bg: 'img/oil-glass.webp', wine: 'img/oil-wine.webp', x: 203, y: 474, top: 480, bot: 730 }, Wd = { W: 1344, H: 752, bg: 'img/oil-glass-w.webp', wine: 'img/oil-wine-w.webp', x: 565, y: 262, top: 268, bot: 439 };
-  let g = T, wine = null, seen = false, f = 0, target = 0, raf = 0;
+  const T = { W: 752, H: 1344, bg: 'img/oil-glass.webp', wine: 'img/oil-wine.webp?2', x: 203, y: 474, top: 480, bot: 730 }, Wd = { W: 1344, H: 752, bg: 'img/oil-glass-w.webp', wine: 'img/oil-wine-w.webp?2', x: 565, y: 262, top: 268, bot: 439 };
+  let g = T, wine = null, seen = false, f = 1, target = 1, raf = 0;
   const draw = () => { cx.clearRect(0, 0, g.W, g.H); if (!wine || !wine.ok || f <= 0.001) return; const y = g.bot - f * (g.bot - g.top);
     cx.save(); cx.beginPath(); cx.rect(0, y, g.W, g.H - y); cx.clip(); cx.drawImage(wine, g.x, g.y);
     cx.globalCompositeOperation = 'source-atop'; cx.fillStyle = 'rgba(255,226,230,.28)'; cx.fillRect(0, y, g.W, 3); cx.restore(); };
@@ -718,7 +718,7 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
   if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { seen = true; load(); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe(sec); else { seen = true; load(); }
   const tick = () => { const d = target - f; if (Math.abs(d) < 0.004) { f = target; raf = 0; draw(); return; } f += d * 0.07; draw(); raf = requestAnimationFrame(tick); };
   const go = (k) => { items.forEach((li, j) => li.classList.toggle('on', j === k)); btns.forEach((b, j) => { b.classList.toggle('on', j === k); b.setAttribute('aria-pressed', String(j === k)); });
-    target = k / (btns.length - 1); if (still) { f = target; draw(); return; } if (!raf) raf = requestAnimationFrame(tick); };
+    target = 1 - k / (btns.length - 1); if (still) { f = target; draw(); return; } if (!raf) raf = requestAnimationFrame(tick); };
   btns.forEach((b, k) => b.addEventListener('click', () => go(k)));
 })();
 </script>
