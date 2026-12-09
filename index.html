@@ -254,7 +254,7 @@ html[lang=zh-Hant] .inv .when{font-size:17px;letter-spacing:.14em;padding-left:.
 
 <!-- COUNTDOWN -->
 <style>
-.countscene{--veil:linear-gradient(rgba(26,14,8,.42),rgba(26,14,8,.56));min-height:78svh;align-content:center}
+.countscene .bg .w{display:none}@media (min-aspect-ratio:1/1){.countscene .bg .w{display:block}.countscene .bg .t{display:none}}.countscene{--veil:linear-gradient(rgba(26,14,8,.3),rgba(26,14,8,.46));min-height:78svh;align-content:center}
 .count{color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.5);text-align:center;width:min(100%,560px)}
 .count h2{color:var(--cream);margin-bottom:26px}
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -265,7 +265,7 @@ html[lang=zh-Hant] .inv .when{font-size:17px;letter-spacing:.14em;padding-left:.
 html[lang=zh-Hant] .cd span{font-style:normal;font-size:14px;letter-spacing:.2em;padding-left:.2em}
 </style>
 <section class="scene countscene" id="count">
-<div class="bg"><img loading="lazy" decoding="async" data-src="img/barrel.webp" alt="The barrel room set for dinner: long tables with candles and flowers in front of stacked wine barrels" style="object-position:38% center"></div>
+<div class="bg"><img class="t" loading="lazy" decoding="async" data-src="img/wc-barrel.webp" alt="Watercolour of the barrel room set for dinner: long candlelit tables with roses in front of stacked wine barrels" style="object-position:center 60%"><video class="t" muted loop playsinline preload="none" data-src="img/wc-barrel.mp4" style="object-position:center 60%"></video><img class="w" loading="lazy" decoding="async" data-src="img/wc-barrel-w.webp" alt="" style="object-position:center 60%"></div>
 <div class="count rv">
   <h2><span class="en">Until we say I do</span><span class="zh">距離婚禮還有</span></h2>
   <div class="cd">
