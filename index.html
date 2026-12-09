@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" id="tc" content="#79151a">
-<link rel="preload" as="image" href="img/envelope4.webp" fetchpriority="high" media="(max-aspect-ratio: 999/1000)">
+<link rel="preload" as="image" href="img/envelope5.webp" fetchpriority="high" media="(max-aspect-ratio: 999/1000)">
 <link rel="preload" as="image" href="img/envelope-wide2.webp" fetchpriority="high" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="img/beige.webp">
 <title>Danny &amp; Ima’s Wedding RSVP</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
@@ -34,7 +35,7 @@
 --grain-s:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .15 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--grain-s),#ece3d6;color:var(--ink);font:400 20px/1.6 "Cormorant Garamond","LXGW WenKai TC",Georgia,serif;font-variant-numeric:lining-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#cec0ac url(img/beige.webp) 0 0/384px;color:var(--ink);font:400 20px/1.6 "Cormorant Garamond","LXGW WenKai TC",Georgia,serif;font-variant-numeric:lining-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden;height:100vh}
 html[lang=en] .zh,html[lang=zh-Hant] .en{display:none!important}
 html[lang=zh-Hant] body{font-family:"LXGW WenKai TC","Cormorant Garamond",serif;font-size:17px;font-weight:400;line-height:1.9}
@@ -184,7 +185,7 @@ html[lang=zh-Hant] .hint{font-style:normal;letter-spacing:.2em;text-indent:.2em;
 
 <!-- HERO -->
 <style>
-.hero{position:relative;justify-self:stretch;margin:calc(-1*clamp(72px,10vw,120px)) -16px 0;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 24px 110px;box-sizing:border-box;overflow:hidden;isolation:isolate;text-align:center;color:var(--ox);background:var(--grain-s),#ece3d6}
+.hero{position:relative;justify-self:stretch;margin:calc(-1*clamp(72px,10vw,120px)) -16px 0;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 24px 110px;box-sizing:border-box;overflow:hidden;isolation:isolate;text-align:center;color:var(--ox);background:#cec0ac url(img/beige.webp) 0 0/384px}
 .hero .vines{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s ease}
 body:not(.locked) .hero .vines{opacity:1}
 .vine{position:absolute;animation:drift 12s ease-in-out infinite alternate}
@@ -446,7 +447,7 @@ html[lang=zh-Hant] .know h3{font-style:normal;font-size:18px;letter-spacing:.16e
 <!-- RSVP -->
 <style>
 .reply{text-align:left}
-.replyscene{--veil:linear-gradient(to bottom,#ece3d6 0,rgba(236,227,214,0) 14%,rgba(40,10,15,.15) 70%,rgba(40,10,15,.6) 100%);margin-bottom:calc(-1*clamp(72px,10vw,120px));padding-bottom:0}
+.replyscene{--veil:linear-gradient(to bottom,#cec0ac 0,rgba(206,192,172,0) 14%,rgba(40,10,15,.15) 70%,rgba(40,10,15,.6) 100%);margin-bottom:calc(-1*clamp(72px,10vw,120px));padding-bottom:0}
 .reply{padding-top:clamp(118px,30vw,150px);padding-bottom:clamp(118px,30vw,150px)}.reply h2,.reply .by{text-align:center}.reply form,.reply .done,.reply h2,.reply .by{position:relative}
 .reply h2{color:var(--ox);margin-bottom:6px}
 .reply .by{color:var(--soft);font-style:italic;margin:0 0 30px}
@@ -540,7 +541,7 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
   const openEnv = () => {
     if (env.classList.contains('open')) return;
     env.classList.add('open');
-    root.classList.remove('sealed'); { const tc = document.getElementById('tc'); if (tc) tc.content = '#ece3d6'; }
+    root.classList.remove('sealed'); { const tc = document.getElementById('tc'); if (tc) tc.content = '#cec0ac'; }
     setTimeout(() => { document.body.classList.remove('locked'); env.setAttribute('aria-hidden', 'true'); }, 3500);
   };
   const envv = document.getElementById('envv');
@@ -552,7 +553,7 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
   const loadVines = () => { if (lvOn) return; lvOn = true; const q = [...document.querySelectorAll('img[data-src]')]; let busy = 0;
     const next = () => { while (busy < 2 && q.length) { const im = q.shift(); if (!im.dataset.src) continue; busy++; const done = () => { busy--; next(); }; im.addEventListener('load', done, { once: true }); im.addEventListener('error', done, { once: true }); im.loading = 'eager'; im.src = im.dataset.src; im.removeAttribute('data-src'); } }; next(); };
   const afterPoster = (url) => { const im = new Image(); let done = false; const go = () => { if (done) return; done = true; startVideo(); document.querySelectorAll('.vines img[data-src]').forEach((v) => { v.src = v.dataset.src; v.removeAttribute('data-src'); });  envv.addEventListener('canplaythrough', loadVines, { once: true }); setTimeout(loadVines, 7000); }; im.onload = () => { if (!env.classList.contains('contain')) envv.style.backgroundImage = 'url(' + url + ')'; go(); }; im.onerror = go; im.src = url; setTimeout(go, 5000); };
-  const useTall = () => { envv.poster = 'img/envelope4.webp'; vsrc = 'img/envelope4.mp4'; afterPoster('img/envelope4.webp'); };
+  const useTall = () => { envv.poster = 'img/envelope5.webp'; vsrc = 'img/envelope5.mp4'; afterPoster('img/envelope5.webp'); };
   let triedWide = false;
   envv.addEventListener('error', () => {
     if (wideScreen && !triedWide) { triedWide = true; env.classList.add('contain'); useTall(); startVideo(); return; }
@@ -560,7 +561,7 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
   });
   if (wideScreen) { env.classList.add('wide'); envv.poster = 'img/envelope-wide2.webp'; vsrc = 'img/envelope-wide2.mp4'; afterPoster('img/envelope-wide2.webp'); } else useTall();
   let playing = false;
-  const finish = () => { env.classList.add('open'); root.classList.remove('sealed'); const tc = document.getElementById('tc'); if (tc) tc.content = '#ece3d6'; setTimeout(() => { document.body.classList.remove('locked'); env.setAttribute('aria-hidden', 'true'); }, 1100); };
+  const finish = () => { env.classList.add('open'); root.classList.remove('sealed'); const tc = document.getElementById('tc'); if (tc) tc.content = '#cec0ac'; setTimeout(() => { document.body.classList.remove('locked'); env.setAttribute('aria-hidden', 'true'); }, 1100); };
   const bgm = document.getElementById('bgm'), snd = document.getElementById('snd');
   let muted = false, started = false, fadeT = 0;
   const fadeTo = (to) => { clearInterval(fadeT); let n = 0; fadeT = setInterval(() => { const d = to - bgm.volume;
