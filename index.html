@@ -122,6 +122,18 @@ html.sealed header.hero .lbl{transform:translateY(-115%);opacity:0}
 header.hero .lbl{transition:transform 1.15s cubic-bezier(.2,.75,.2,1) .15s,opacity .5s ease .15s}
 html:not(.sealed) .hero .vines{opacity:1;transition:opacity .45s ease}
 @media (prefers-reduced-motion:reduce){header.hero .lbl{transition:none}html.sealed header.hero .lbl{transform:none;opacity:1}}
+
+/* vines around the second card */
+#top{width:min(calc(100% - 16px),430px)}
+#top>*:not(.v2){position:relative;z-index:2}
+#top .v2{position:absolute;inset:-64px -26px -104px -26px;pointer-events:none;z-index:1}
+#top .v2 .vine.tl{width:30%}#top .v2 .vine.tr{width:27%}#top .v2 .vine.bl{width:27%}#top .v2 .vine.br{width:30%}
+#top .v2 .vx{position:absolute;pointer-events:none}#top .v2 .vx .vine{position:absolute;inset:0;width:100%;height:100%}
+#top .v2 .vx.tc{display:none}
+#top .v2 .vx.ml{left:-3%;top:30%;width:21%;transform:scaleX(-1)}
+#top .v2 .vx.mr{right:-3%;top:44%;width:19%;transform:scaleX(-1)}
+#top .v2 .vx.bcl{bottom:-1%;left:27%;width:18%;transform:scaleX(-1) rotate(-8deg)}
+#top .v2 .vx.bcr{bottom:-1%;right:29%;width:16%;transform:scaleX(-1) rotate(-8deg)}
 /* even line lengths */
 p,small,li,h2,h3,legend,label,.f small{text-wrap:balance}
 .know p,.know li{text-align:justify;text-justify:inter-character;text-wrap:wrap!important;hyphens:auto;-webkit-hyphens:auto}
@@ -607,6 +619,7 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
     setTimeout(() => { document.body.classList.remove('locked'); env.setAttribute('aria-hidden', 'true'); }, 3500);
   };
   const envv = document.getElementById('envv');
+  { const hv = document.querySelector('header.hero .vines'), tp = document.getElementById('top'); if (hv && tp) { const c = hv.cloneNode(true); c.classList.add('v2'); tp.insertBefore(c, tp.firstChild); } }
   root.classList.add('sealed');
   const wideScreen = matchMedia('(min-aspect-ratio: 1/1)').matches;
   let vsrc = '';
