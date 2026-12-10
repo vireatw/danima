@@ -338,7 +338,7 @@ html[lang=zh-Hant] .link{font-style:normal;font-size:16px;letter-spacing:.1em;pa
 .glass{position:relative;justify-self:stretch;margin:0 -16px;background:#1d140d;color:var(--cream);text-align:center;overflow:hidden;isolation:isolate}
 .gbg{display:none}
 .gstage{position:relative;width:100%;background:#140c07}.gview{position:relative;aspect-ratio:9/16;overflow:hidden}
-#gcv,#gsk,#gbv{display:block;position:absolute;inset:0;width:100%;height:100%}#gcv,#gsk,#gbv{object-fit:cover}.gvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}.gvid.on{opacity:1}.gw{display:none}@media (min-aspect-ratio:7/10){.gw{display:block;object-position:50% 58%}.gt{display:none}}@media (min-aspect-ratio:7/10) and (max-height:520px){.gw{object-position:50% 46%}}#gbv{background:#5b6b4a}#gtint{position:absolute;inset:0;mix-blend-mode:multiply;pointer-events:none;background:#fff}#gsk{pointer-events:none}.gview::after{content:"";position:absolute;inset:0 0 auto;height:30%;background:linear-gradient(rgba(20,14,10,.5),rgba(20,14,10,0));pointer-events:none}.gview .evehead{z-index:2}
+#gcv,#gbv{display:block;position:absolute;inset:0;width:100%;height:100%}#gcv,#gbv{object-fit:cover}.gvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}.gvid.on{opacity:1}.gw{display:none}@media (min-aspect-ratio:7/10){.gw{display:block;object-position:50% 58%}.gt{display:none}}@media (min-aspect-ratio:7/10) and (max-height:520px){.gw{object-position:50% 46%}}#gbv{background:#5b6b4a}.gday{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease;pointer-events:none}.gday.on{opacity:1}#gcv{transition:filter 1.8s ease}.gview::after{content:"";position:absolute;inset:0 0 auto;height:30%;background:linear-gradient(rgba(20,14,10,.5),rgba(20,14,10,0));pointer-events:none}.gview .evehead{z-index:2}
 .evehead{position:absolute;left:0;right:0;top:7.5%;margin:0;color:var(--cream);font-size:clamp(38px,10vw,56px);text-shadow:0 2px 16px rgba(0,0,0,.7),0 0 34px rgba(0,0,0,.45)}
 html[lang=zh-Hant] .evehead{font-size:clamp(28px,7.6vw,40px)}
 .gpanel{position:relative;margin-top:-27vw;padding:18px 12px 16px;background:linear-gradient(rgba(20,12,7,0),rgba(20,12,7,.66) 24%,rgba(20,12,7,.9) 50%,#140c07 68%)}
@@ -361,16 +361,16 @@ html[lang=zh-Hant] .gpanel small{font-style:normal;font-size:12px}
 
 @media (min-aspect-ratio:7/10){
 .gview{aspect-ratio:auto;width:100%;height:min(56.25vw,calc(calc(var(--vh,1svh)*100) - 150px));min-height:min(56.25vw,340px)}
-#gcv,#gsk,#gbv{object-fit:cover;object-position:50% 58%}
+#gcv,#gbv{object-fit:cover;object-position:50% 58%}
 .glass .evehead{top:6%;font-size:clamp(30px,5vw,54px)}
 .gpanel{margin:0 auto;max-width:600px;padding:14px 16px 18px;background:none}
 }
-@media (min-aspect-ratio:7/10) and (max-height:520px){.glass .evehead{top:3%;font-size:24px}#gcv,#gsk,#gbv{object-position:50% 46%}}
+@media (min-aspect-ratio:7/10) and (max-height:520px){.glass .evehead{top:3%;font-size:24px}#gcv,#gbv{object-position:50% 46%}}
 </style>
 <section class="glass" id="schedule" aria-label="Schedule">
 <div class="gbg" aria-hidden="true"></div>
 <div class="gstage" id="glass">
-  <div class="gview"><img id="gbv" alt="" decoding="async"><video class="gvid gt" aria-hidden="true" muted loop playsinline preload="none" data-src="img/oil-glass.mp4?4"></video><video class="gvid gw" aria-hidden="true" muted loop playsinline preload="none" data-src="img/oil-glass-w.mp4?4"></video><canvas id="gcv" width="720" height="1280" role="img" aria-label="An oil painting of a wine glass on a white linen table in the winery courtyard, the red wine going down as the evening goes on"></canvas><i id="gtint" aria-hidden="true"></i><canvas id="gsk" width="720" height="1280" aria-hidden="true"></canvas>
+  <div class="gview"><img id="gbv" alt="" decoding="async"><video class="gvid gt" aria-hidden="true" muted loop playsinline preload="none" data-src="img/oil-glass.mp4?4"></video><video class="gvid gw" aria-hidden="true" muted loop playsinline preload="none" data-src="img/oil-glass-w.mp4?4"></video><img class="gday gt" data-k="1" data-src="img/eve-t1.webp" alt="" decoding="async"><img class="gday gt" data-k="2" data-src="img/eve-t2.webp" alt="" decoding="async"><img class="gday gt" data-k="3" data-src="img/eve-t3.webp" alt="" decoding="async"><img class="gday gt" data-k="4" data-src="img/eve-t4.webp" alt="" decoding="async"><img class="gday gw" data-k="1" data-src="img/eve-w1.webp" alt="" decoding="async"><img class="gday gw" data-k="2" data-src="img/eve-w2.webp" alt="" decoding="async"><img class="gday gw" data-k="3" data-src="img/eve-w3.webp" alt="" decoding="async"><img class="gday gw" data-k="4" data-src="img/eve-w4.webp" alt="" decoding="async"><canvas id="gcv" width="720" height="1280" role="img" aria-label="An oil painting of a wine glass on a white linen table in the winery courtyard, the red wine going down as the evening goes on"></canvas>
   <h2 class="evehead"><span class="en">Evening Timeline</span><span class="zh">當晚流程</span></h2></div>
   <div class="gpanel">
   <ol class="gitems" aria-live="polite">
@@ -724,52 +724,20 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
   const sec = document.getElementById('glass'); if (!sec) return;
   const cv = document.getElementById('gcv'), cx = cv.getContext('2d'), bg = document.getElementById('gbv'), items = [...sec.querySelectorAll('.gitems li')], btns = [...sec.querySelectorAll('.gline button')];
   const mq = matchMedia('(min-aspect-ratio: 7/10)'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const T = { sky: 'img/sky-t.webp', bulbs: [[48,91],[91,120],[123,137],[157,156],[190,170],[218,182],[249,191],[278,196],[315,200],[353,198],[368,194],[395,196],[474,184],[509,175],[556,159],[598,144],[646,123],[690,100],[451,258],[472,260],[491,257],[540,250],[589,242],[628,228],[665,214],[687,204],[710,193]], lamps: [[14,266],[226,288],[346,306]], wins: [[110,340,62,120],[296,165,16,30],[370,190,13,24],[300,312,22,44],[370,322,17,36]], W: 720, H: 1280, bg: 'img/oil-glass.webp?4', wine: 'img/oil-wine.webp?2', s: .94, x: 173.2, y: 442.4, top: 448, bot: 683 }, Wd = { sky: 'img/sky-w.webp', bulbs: [[376,11],[431,53],[457,69],[481,82],[502,92],[526,101],[546,109],[567,116],[588,122],[614,124],[639,124],[667,123],[725,114],[783,99],[842,72],[905,45],[974,8],[1053,20],[1024,42],[980,69],[945,95],[921,108],[883,120],[857,130],[828,140],[797,144],[777,147],[748,156],[729,160]], lamps: [[95,195],[298,205],[398,165],[550,180]], wins: [[180,265,44,80],[465,205,44,76],[205,35,16,28],[600,100,12,22]], W: 1280, H: 720, bg: 'img/oil-glass-w.webp?4', wine: 'img/oil-wine-w.webp?2', s: .93, x: 528.6, y: 230.2, top: 235.7, bot: 394.8 };
+  const T = { W: 720, H: 1280, bg: 'img/oil-glass.webp?4', wine: 'img/oil-wine.webp?2', s: .94, x: 173.2, y: 442.4, top: 448, bot: 683 }, Wd = { W: 1280, H: 720, bg: 'img/oil-glass-w.webp?4', wine: 'img/oil-wine-w.webp?2', s: .93, x: 528.6, y: 230.2, top: 235.7, bot: 394.8 };
   let g = T, wine = null, seen = false, f = 1, target = 1, raf = 0;
   const draw = () => { cx.clearRect(0, 0, g.W, g.H); if (!wine || !wine.ok || f <= 0.001) return; const y = g.bot - f * (g.bot - g.top);
     cx.save(); cx.beginPath(); cx.rect(0, y, g.W, g.H - y); cx.clip(); cx.drawImage(wine, g.x, g.y, wine.naturalWidth * g.s, wine.naturalHeight * g.s);
     cx.globalCompositeOperation = 'source-atop'; cx.fillStyle = 'rgba(255,226,230,.28)'; cx.fillRect(0, y, g.W, 3); cx.restore(); };
-  const load = () => { if (!seen) return; if (bg.getAttribute('src') !== g.bg) bg.src = g.bg; const im = new Image(); im.decoding = 'async'; im.onload = () => { im.ok = true; draw(); }; im.src = g.wine; wine = im; };
-  /* daylight */
-  const sk = document.getElementById('gsk'), sx = sk.getContext('2d'), tint = document.getElementById('gtint'), off = document.createElement('canvas'), ox = off.getContext('2d');
-  const TINT = [[[255,255,255],[255,255,255]],[[247,228,200],[236,216,200]],[[240,172,132],[190,146,160]],[[122,120,170],[88,92,140]],[[66,74,128],[46,52,98]]];
-  const SKY = [[[255,236,200],[255,224,170],0],[[255,232,190],[255,214,160],.3],[[112,92,160],[255,150,88],.85],[[30,36,88],[128,84,124],.92],[[9,13,40],[30,36,78],.96]];
-  let ld = 0, lt = 0, lraf = 0, vis = false, mask = null, stars = [], lastTw = 0;
-  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t)), rgb = (c, a) => a == null ? 'rgb(' + c + ')' : 'rgba(' + c + ',' + a + ')';
-  const mkStars = () => { let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; stars = []; const n = g === T ? 150 : 200, h = g === T ? 310 : 200;
-    for (let i = 0; i < n; i++) stars.push([r() * g.W, r() * h, .8 + r() * r() * 1.9, r() * 6.28, .6 + r() * 1.6]); };
-  const glow = (x, y, r, c, a) => { const q = sx.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, rgb(c, a)); q.addColorStop(.35, rgb(c, a * .45)); q.addColorStop(1, rgb(c, 0)); sx.fillStyle = q; sx.fillRect(x - r, y - r, r * 2, r * 2); };
-  const light = (now) => { const i = Math.min(3, Math.floor(ld)), t = ld - i, tc = [mix(TINT[i][0], TINT[i + 1][0], t), mix(TINT[i][1], TINT[i + 1][1], t)];
-    tint.style.background = 'linear-gradient(' + rgb(tc[0]) + ',' + rgb(tc[1]) + ')';
-    sx.clearRect(0, 0, g.W, g.H); if (ld < .01) return;
-    const a = SKY[i][2] + (SKY[i + 1][2] - SKY[i][2]) * t, hz = g === T ? 300 : 195, tw = (now || 0) / 1000;
-    if (mask && mask.ok) { ox.globalCompositeOperation = 'source-over'; ox.clearRect(0, 0, g.W, g.H);
-      const q = ox.createLinearGradient(0, 0, 0, hz); q.addColorStop(0, rgb(mix(SKY[i][0], SKY[i + 1][0], t))); q.addColorStop(1, rgb(mix(SKY[i][1], SKY[i + 1][1], t))); ox.fillStyle = q; ox.fillRect(0, 0, g.W, hz + 20);
-      const sa = Math.max(0, Math.min(1, (ld - 2.5) / 1.3)); if (sa > 0) { ox.fillStyle = '#fff'; for (const st of stars) { ox.globalAlpha = sa * (.45 + .55 * Math.sin(tw * st[4] + st[3])) * (1 - st[1] / (hz * 1.25)); ox.beginPath(); ox.arc(st[0], st[1], st[2], 0, 6.3); ox.fill(); } ox.globalAlpha = 1; }
-      ox.globalCompositeOperation = 'destination-in'; ox.drawImage(mask, 0, 0, g.W, g.H); sx.globalAlpha = a; sx.drawImage(off, 0, 0); sx.globalAlpha = 1;
-      const sv = Math.max(0, Math.min(1, (ld - .35) / .65)) * Math.max(0, Math.min(1, (3 - ld) / .5)); if (sv > 0) { const S = g === T ? [585, 276, 30] : [905, 187, 24], u = Math.min(1, Math.max(0, ld - 1)),
-          y = ld <= 2 ? S[1] - (2 - ld) * (g === T ? 150 : 120) : S[1] + (ld - 2) * 80, c = mix([255,244,200], [255,120,60], u), r = S[2] * (1 + .25 * u);
-        ox.globalCompositeOperation = 'source-over'; ox.clearRect(0, 0, g.W, g.H);
-        let q = ox.createRadialGradient(S[0], y, 0, S[0], y, r * 7); q.addColorStop(0, rgb(mix([255,240,190], [255,170,90], u), .75)); q.addColorStop(.3, rgb(mix([255,236,180], [255,140,80], u), .35)); q.addColorStop(1, rgb([255,150,90], 0)); ox.fillStyle = q; ox.fillRect(0, 0, g.W, g.H);
-        q = ox.createRadialGradient(S[0], y, 0, S[0], y, r); q.addColorStop(0, rgb(mix([255,255,240], [255,236,170], u))); q.addColorStop(.75, rgb(c)); q.addColorStop(1, rgb(c, 0)); ox.fillStyle = q; ox.beginPath(); ox.arc(S[0], y, r, 0, 6.3); ox.fill();
-        ox.globalCompositeOperation = 'destination-in'; ox.drawImage(mask, 0, 0, g.W, g.H); sx.globalAlpha = sv; sx.drawImage(off, 0, 0); sx.globalAlpha = 1;
-        const b = sv * u * (1 - Math.min(1, Math.abs(ld - 2) / .9)); if (b > 0) { sx.globalCompositeOperation = 'lighter'; glow(S[0], S[1], r * 9, [255,130,70], .3 * b); sx.globalCompositeOperation = 'source-over'; } } }
-    const L = Math.max(0, Math.min(1, (ld - 1.2) / 1.8)); if (L > 0) { sx.globalCompositeOperation = 'lighter'; const fl = (k) => .9 + .1 * Math.sin(tw * 2.3 + k * 1.7);
-      g.wins.forEach((w) => { sx.save(); sx.translate(w[0], w[1]); sx.scale(1, w[3] / w[2]); glow(0, 0, w[2] * 1.5, [255,190,110], .5 * L); sx.restore(); });
-      g.lamps.forEach((p, k) => { glow(p[0], p[1], 120, [255,176,96], .34 * L * fl(k)); glow(p[0], p[1], 26, [255,226,170], .95 * L * fl(k)); });
-      g.bulbs.forEach((p, k) => { glow(p[0], p[1], 30, [255,196,120], .5 * L * fl(k + 9)); glow(p[0], p[1], 7, [255,244,214], L); });
-      sx.globalCompositeOperation = 'source-over'; } };
-  const ltick = (now) => { lraf = 0; const d = lt - ld; if (Math.abs(d) < .004) ld = lt; else ld += d * .045;
-    const moving = ld !== lt, twinkle = vis && ld > 1.3 && !still; if (moving || now - lastTw > 66) { light(now); lastTw = now; }
-    if (moving || twinkle) lraf = requestAnimationFrame(ltick); };
-  const lgo = () => { if (still) { ld = lt; light(0); return; } if (!lraf) lraf = requestAnimationFrame(ltick); };
-  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { vis = es[es.length - 1].isIntersecting; if (vis) lgo(); }).observe(sec); else vis = true;
-  const set = () => { g = mq.matches ? Wd : T; cv.width = sk.width = off.width = g.W; cv.height = sk.height = off.height = g.H; mkStars(); const m = new Image(); m.onload = () => { m.ok = true; light(performance.now()); }; m.src = g.sky; mask = m; load(); draw(); light(performance.now()); };
+  const days = [...sec.querySelectorAll('.gday')]; let dk = 0;
+  const day = (k) => { dk = k; days.forEach((d) => d.classList.toggle('on', +d.dataset.k <= k)); cv.style.filter = 'brightness(' + [1, .96, .86, .66, .58][k] + ')'; };
+  const load = () => { if (!seen) return; days.forEach((d) => { if (!d.src && d.classList.contains(g === T ? 'gt' : 'gw')) d.src = d.dataset.src; }); if (bg.getAttribute('src') !== g.bg) bg.src = g.bg; const im = new Image(); im.decoding = 'async'; im.onload = () => { im.ok = true; draw(); }; im.src = g.wine; wine = im; };
+  const set = () => { g = mq.matches ? Wd : T; cv.width = g.W; cv.height = g.H; load(); draw(); };
   set(); (mq.addEventListener ? mq.addEventListener('change', set) : mq.addListener(set));
   if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { seen = true; load(); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe(sec); else { seen = true; load(); }
   const tick = () => { const d = target - f; if (Math.abs(d) < 0.004) { f = target; raf = 0; draw(); return; } f += d * 0.07; draw(); raf = requestAnimationFrame(tick); };
   const go = (k) => { items.forEach((li, j) => li.classList.toggle('on', j === k)); btns.forEach((b, j) => { b.classList.toggle('on', j === k); b.setAttribute('aria-pressed', String(j === k)); });
-    target = 1 - k / (btns.length - 1); lt = k; lgo(); if (still) { f = target; draw(); return; } if (!raf) raf = requestAnimationFrame(tick); };
+    target = 1 - k / (btns.length - 1); day(k); if (still) { f = target; draw(); return; } if (!raf) raf = requestAnimationFrame(tick); };
   btns.forEach((b, k) => b.addEventListener('click', () => go(k)));
 })();
 </script>
