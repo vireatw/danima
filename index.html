@@ -184,6 +184,14 @@ header.hero .sdn svg{width:16px;height:16px;margin-top:-1px;animation:none}
 .vines.v2>.vx.bh1,.vines.v2>.vx.bh2{width:18%;bottom:13px}
 .vines.v2>.vx.bh1{left:21%}.vines.v2>.vx.bh2{right:21%}
 </style>
+<style>
+html[lang=en] .inv .intro,html[lang=en] .stay .lead,html[lang=en] .stay .fine,html[lang=en] .replyscene .by,html[lang=en] .gpanel small,html[lang=en] .where p{text-align:center!important;text-align-last:center!important;text-wrap:balance!important}
+html[lang=en] .know p,html[lang=en] .know li{text-align:left!important;text-align-last:left!important;text-wrap:pretty!important}
+</style>
+<style>
+#schedule .gpanel{margin-top:calc(-27vw - 66px);background:linear-gradient(rgba(20,12,7,0),rgba(20,12,7,.38) 26%,rgba(20,12,7,.72) 52%,#140c07 72%)}
+@media (min-aspect-ratio:7/10){#schedule .gpanel{margin:-170px 0 0;max-width:none;padding:14px max(16px,calc(50% - 300px)) 18px;background:linear-gradient(rgba(20,12,7,0),rgba(20,12,7,.38) 26%,rgba(20,12,7,.72) 52%,#140c07 72%)}}
+</style>
 </head>
 <body class="locked">
 
@@ -865,7 +873,7 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
   const trimSoon = () => { [200, 1200, 3000, 6000].forEach((d) => setTimeout(() => { try { trim(); } catch (e) {} }, d)); }; addEventListener('load', trimSoon); trimSoon(); { let tt = 0; document.addEventListener('load', (ev) => { const x = ev.target; if (x && x.closest && x.closest('.vines')) { clearTimeout(tt); tt = setTimeout(() => { try { trim(); } catch (e) {} }, 250); } }, true); }
   let t = 0, lw = innerWidth; const go = (ev) => { clearTimeout(t); t = setTimeout(() => { fit(); try { evenPic(); if (document.documentElement.lang !== 'en') fill(); tight(); } catch (e) {} try { const h = document.querySelector('header.hero'), l = h.querySelector('.lbl'), v = h.querySelector('.vines'); v.style.setProperty('--vs', Math.max(0, Math.round(h.offsetHeight + 64 - (l.offsetTop + l.offsetHeight) - 188)) + 'px'); } catch (e) {} trimSoon(); }, 60); };
   addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; try { unscale(); } catch (e) {} go(); } }); new MutationObserver(() => { try { unscale(); } catch (e) {} go(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go); addEventListener('load', go); go();
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go); addEventListener('load', go); go(); [2500, 6000].forEach((d) => setTimeout(go, d));
 })();
 </script>
 </body>
