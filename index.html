@@ -134,6 +134,7 @@ html:not(.sealed) .hero .vines{opacity:1;transition:opacity .45s ease}
 #top .v2 .vx.mr{right:-3%;top:44%;width:19%;transform:scaleX(-1)}
 #top .v2 .vx.bcl{bottom:-1%;left:27%;width:18%;transform:scaleX(-1) rotate(-8deg)}
 #top .v2 .vx.bcr{bottom:-1%;right:29%;width:16%;transform:scaleX(-1) rotate(-8deg)}
+html,body{overflow-x:clip}.gview{overflow:hidden}
 /* even line lengths */
 p,small,li,h2,h3,legend,label,.f small{text-wrap:balance}
 .know p,.know li{text-align:justify;text-justify:inter-character;text-wrap:wrap!important;hyphens:auto;-webkit-hyphens:auto}
@@ -782,18 +783,18 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
     for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; e.style.maxWidth = m + 'px'; if (e.getBoundingClientRect().height > h + 1) lo = m; else hi = m; }
     e.style.maxWidth = Math.ceil(hi) + 'px'; }); };
   const unscale = () => { const p = document.createElement('div'); p.style.cssText = 'position:absolute;left:-999px;top:0;font:100px/1 serif;height:auto;width:auto;white-space:nowrap;visibility:hidden'; p.textContent = 'M'; document.body.appendChild(p);
-    const z0 = p.getBoundingClientRect().height / 100 || 1; p.remove(); const z = Math.max(.6, Math.min(2.2, z0)); if (Math.abs(z - 1) < .03 && !document.body.dataset.uz) return; document.body.dataset.uz = 1; document.body.dataset.z = z;
+    const z0 = p.getBoundingClientRect().height / 100 || 1; p.remove(); const B = 1.16, zz = Math.max(.6, Math.min(2.2, z0)), z = zz / B; document.body.dataset.uz = 1; document.body.dataset.z = z;
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), seen = new Set(); let n;
     while ((n = w.nextNode())) { const e = n.parentElement; if (!e || seen.has(e) || !n.nodeValue.trim() || /^(SCRIPT|STYLE)$/.test(e.tagName)) continue; seen.add(e); }
-    const list = [...seen].map((e) => [e, e.dataset.fs0 || (e.dataset.fs0 = parseFloat(getComputedStyle(e).fontSize))]); list.forEach(([e, f]) => { if (f) e.style.fontSize = (f / z).toFixed(2) + 'px'; });
-    document.querySelectorAll('input,textarea,select,button').forEach((e) => { const f = e.dataset.fs0 || (e.dataset.fs0 = parseFloat(getComputedStyle(e).fontSize)); if (f) e.style.fontSize = (f / z).toFixed(2) + 'px'; }); };
+    const ctl = [...document.querySelectorAll('input,textarea,select,button')]; [...seen, ...ctl].forEach((e) => { e.style.fontSize = ''; }); const list = [...seen].map((e) => [e, parseFloat(getComputedStyle(e).fontSize)]); list.forEach(([e, f]) => { if (f) e.style.fontSize = (f / (f >= 24 || e.closest('h1,h2,.lbl') ? zz : z)).toFixed(2) + 'px'; });
+    const cl = ctl.filter((e) => !seen.has(e)).map((e) => [e, parseFloat(getComputedStyle(e).fontSize)]); cl.forEach(([e, f]) => { if (f) e.style.fontSize = (f / (f >= 24 ? zz : z)).toFixed(2) + 'px'; }); };
   try { unscale(); } catch (e) {}
   const fill = () => { const e = document.querySelector('.inv .intro'); if (!e) return; const z = +document.body.dataset.z || 1, base = (document.documentElement.lang === 'en' ? 17 : 16) / z;
     const last = () => { const r = document.createRange(); r.selectNodeContents(e); const rows = {}; for (const q of r.getClientRects()) { if (q.width < 1) continue; const k = Math.round(q.top / 6); rows[k] = (rows[k] || 0) + q.width; } const ks = Object.keys(rows).map(Number).sort((a, b) => a - b); return ks.length ? rows[ks[ks.length - 1]] / e.clientWidth : 1; };
     let best = base, bs = -1; for (let f = base; f >= base * .8; f -= .25 / z) { e.style.fontSize = f.toFixed(2) + 'px'; e.querySelectorAll('span').forEach((x) => x.style.fontSize = 'inherit'); const v = last(); if (v > bs) { bs = v; best = f; } if (v > .86) break; }
     e.style.fontSize = best.toFixed(2) + 'px'; };
-  let t = 0, lw = innerWidth; const go = () => { clearTimeout(t); t = setTimeout(() => { fit(); try { fill(); } catch (e) {} }, 60); };
-  addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; try { unscale(); } catch (e) {} go(); } }); new MutationObserver(go).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  let t = 0, lw = innerWidth; const go = (ev) => { clearTimeout(t); t = setTimeout(() => { fit(); try { fill(); } catch (e) {} }, 60); };
+  addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; try { unscale(); } catch (e) {} go(); } }); new MutationObserver(() => { try { unscale(); } catch (e) {} go(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go); addEventListener('load', go); go();
 })();
 </script>
