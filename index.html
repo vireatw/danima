@@ -178,7 +178,7 @@ header.hero .sdn svg{width:16px;height:16px;margin-top:-1px;animation:none}
 .vx.bh1 .g,.vx.bh2 .g{display:none}
 @media (min-width:700px){.vines>.vx.bh1,.vines>.vx.bh2{width:15%;bottom:6px}.vines>.vx.bh1{left:26%}.vines>.vx.bh2{right:26%}}
 </style>
-<style>@media (max-width:699px){header.hero>.vines>.vine.bl,header.hero>.vines>.vine.br{bottom:22px}header.hero>.vines>.vx.bcl,header.hero>.vines>.vx.bcr{bottom:80px}header.hero>.vines>.vx.bh1,header.hero>.vines>.vx.bh2{bottom:86px}}</style>
+<style>@media (max-width:699px){header.hero>.vines>.vine.bl,header.hero>.vines>.vine.br{bottom:var(--vs,46px)}header.hero>.vines>.vx.bcl,header.hero>.vines>.vx.bcr{bottom:calc(var(--vs,46px) + 58px)}header.hero>.vines>.vx.bh1,header.hero>.vines>.vx.bh2{bottom:calc(var(--vs,46px) + 64px)}}</style>
 </head>
 <body class="locked">
 
@@ -837,7 +837,7 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
     for (let k = 1.04; k >= .92; k -= .01) { set(k); const v = rows(); if (v.length < 2) { if (k <= 1) { bk = 1; bs = 0; break; } continue; }
       let worst = 0; for (let i = 0; i < v.length - 1; i++) worst = Math.max(worst, 1 - v[i]); const sc = worst + Math.abs(1 - k) * .3 + (v[v.length - 1] < .3 ? .03 : 0); if (sc < bs) { bs = sc; bk = k; bw = worst; } }
     if (bw > .14) { bk = 1; const c = !e.closest('.know'); e.classList.add(c ? 'jctr' : 'jlft'); if (c) { for (const k of [1, .99, 1.01, .98, 1.02, .97, 1.03, .96, .95, .94, .93, .92]) { set(k); const v = rows(); if (v.length < 2 || v[v.length - 1] >= .5 * Math.max(...v)) { bk = k; break; } } } } set(bk); e.dataset.tk = bk.toFixed(2) + '/' + bw.toFixed(3); e.style.textAlign = ''; e.style.textAlignLast = '';  e.style.maxWidth = ''; if (e.classList.contains('jctr')) { const full = e.getBoundingClientRect().width, h = e.getBoundingClientRect().height; let lo = full * .6, hi = full; for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; e.style.maxWidth = m + 'px'; if (e.getBoundingClientRect().height > h + 1) lo = m; else hi = m; } e.style.maxWidth = Math.ceil(hi) + 'px'; } }); };
-  let t = 0, lw = innerWidth; const go = (ev) => { clearTimeout(t); t = setTimeout(() => { fit(); try { evenPic(); if (document.documentElement.lang !== 'en') fill(); tight(); } catch (e) {} }, 60); };
+  let t = 0, lw = innerWidth; const go = (ev) => { clearTimeout(t); t = setTimeout(() => { fit(); try { evenPic(); if (document.documentElement.lang !== 'en') fill(); tight(); } catch (e) {} try { const h = document.querySelector('header.hero'), l = h.querySelector('.lbl'), v = h.querySelector('.vines'); v.style.setProperty('--vs', Math.max(0, Math.round(h.offsetHeight + 64 - (l.offsetTop + l.offsetHeight) - 188)) + 'px'); } catch (e) {} }, 60); };
   addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; try { unscale(); } catch (e) {} go(); } }); new MutationObserver(() => { try { unscale(); } catch (e) {} go(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go); addEventListener('load', go); go();
 })();
