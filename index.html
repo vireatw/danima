@@ -124,6 +124,7 @@ header.hero .lbl{transition:transform 1.15s cubic-bezier(.2,.75,.2,1) .15s,opaci
 html:not(.sealed) .hero .vines{opacity:1;transition:opacity .45s ease}
 @media (prefers-reduced-motion:reduce){header.hero .lbl{transition:none}html.sealed header.hero .lbl{transform:none;opacity:1}}
 
+@media (min-width:700px){header.hero>.vines>.vx.tc{width:15%;left:43%}header.hero>.vines>.vx.bcl{width:9%;left:30%}header.hero>.vines>.vx.bcr{width:8%;right:32%}}
 /* vines around the second card */
 #top{width:min(calc(100% - 16px),430px)}
 #top>*:not(.v2){position:relative;z-index:2}
