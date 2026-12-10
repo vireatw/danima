@@ -116,6 +116,11 @@ html:not(.sealed) .sdn.show{opacity:1;visibility:visible;transition-delay:1.2s}
 </style>
 <style>
 header.hero .vx{position:absolute;pointer-events:none}
+@media (max-width:699px){header.hero{justify-content:flex-start;padding-top:58px}}
+html.sealed header.hero .lbl{transform:translateY(-115%);opacity:0}
+header.hero .lbl{transition:transform 1.15s cubic-bezier(.2,.75,.2,1) .15s,opacity .5s ease .15s}
+html:not(.sealed) .hero .vines{opacity:1;transition:opacity .45s ease}
+@media (prefers-reduced-motion:reduce){header.hero .lbl{transition:none}html.sealed header.hero .lbl{transform:none;opacity:1}}
 /* even line lengths */
 p,small,li,h2,h3,legend,label,.f small{text-wrap:balance}
 .know p,.know li{text-align:justify;text-justify:inter-character;text-wrap:wrap!important;hyphens:auto;-webkit-hyphens:auto}
