@@ -229,6 +229,14 @@ button.snd::before,button.lang::before{opacity:.7}
 }
 @media (prefers-reduced-transparency:reduce){button.snd,button.lang{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(90,60,55,.86)}button.snd.lite,button.lang.lite{background:rgba(243,238,226,.96)}}
 </style>
+<style>
+.mq,.lsw{background:transparent!important;background-image:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important}
+.mq{text-shadow:0 1px 1px rgba(0,0,0,.45)}
+.snd.lite+.mq{text-shadow:none}
+.lsw{filter:none!important}
+.lsw svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.lang.lite+.lsw svg{filter:none}
+</style>
 </head>
 <body class="locked">
 
