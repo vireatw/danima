@@ -698,10 +698,12 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
   const root = document.documentElement;
   const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
 
-  const saved = store.get('lang');
-  const setLang = (l) => { root.lang = l; store.set('lang', l); };
-  setLang(saved || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh-Hant' : 'en'));
-  document.getElementById('lang').addEventListener('click', (e) => { e.stopPropagation(); setLang(root.lang === 'en' ? 'zh-Hant' : 'en'); }); { const lb = document.getElementById('lang'), lw = document.getElementById('lsw'); const place = () => { const r = lb.getBoundingClientRect(); if (r.width) { lw.style.right = 'auto'; lw.style.left = Math.round(r.left + r.width / 2 - 12) + 'px'; } }; lw.addEventListener('click', (e) => { e.stopPropagation(); lb.click(); }); addEventListener('resize', place); addEventListener('load', place); new MutationObserver(() => setTimeout(place, 80)).observe(root, { attributes: true, attributeFilter: ['lang'] }); setTimeout(place, 300); setTimeout(place, 1500); } void (0);
+  const saved = store.get('langPick');
+  const setLang = (l, keep) => { root.lang = l; if (keep) store.set('langPick', l); };
+  const prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).map(x => String(x).toLowerCase());
+  const hit = prefs.find(x => x.startsWith('zh') || x.startsWith('en'));
+  setLang(saved === 'en' || saved === 'zh-Hant' ? saved : (hit && hit.startsWith('zh') ? 'zh-Hant' : 'en'));
+  document.getElementById('lang').addEventListener('click', (e) => { e.stopPropagation(); setLang(root.lang === 'en' ? 'zh-Hant' : 'en', true); }); { const lb = document.getElementById('lang'), lw = document.getElementById('lsw'); const place = () => { const r = lb.getBoundingClientRect(); if (r.width) { lw.style.right = 'auto'; lw.style.left = Math.round(r.left + r.width / 2 - 12) + 'px'; } }; lw.addEventListener('click', (e) => { e.stopPropagation(); lb.click(); }); addEventListener('resize', place); addEventListener('load', place); new MutationObserver(() => setTimeout(place, 80)).observe(root, { attributes: true, attributeFilter: ['lang'] }); setTimeout(place, 300); setTimeout(place, 1500); } void (0);
 
   const env = document.getElementById('env');
   const openEnv = () => {
