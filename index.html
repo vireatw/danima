@@ -130,7 +130,7 @@ html[lang=zh-Hant] .know p,html[lang=zh-Hant] .know li{line-break:strict}
 .where .venue,.where .addr,.where h2,.where a{text-align:center;text-align-last:auto}
 .inv .intro{max-width:21em}html[lang=zh-Hant] .inv .intro{max-width:17em}
 
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media (min-width:700px){.invpic{margin-top:-64px!important}}.invpic{margin:-48px auto 0;width:58%;max-width:340px;box-shadow:0 10px 28px rgba(60,40,20,.22)}.invpic img{display:block;width:100%;height:auto}.invpic{position:relative}.invpic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}.invpic video.on{opacity:1}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media (min-width:700px){.invpic{margin-top:-64px!important}}.inv .intro{width:75%!important;max-width:400px!important;box-sizing:border-box}.invpic{margin:-40px auto 0;width:75%;max-width:400px;box-shadow:0 10px 28px rgba(60,40,20,.22)}.invpic img{display:block;width:100%;height:auto}.invpic{position:relative}.invpic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}.invpic video.on{opacity:1}
 .inv .intro{margin:26px auto 0;max-width:30em;font-size:17px;line-height:1.75;color:var(--soft);text-wrap:pretty}html[lang=zh-Hant] .inv .intro{font-size:16px;letter-spacing:.04em}
 .know ul.dl{margin:8px 0 0;padding-left:1.2em;text-align:left}.know ul.dl li{margin:4px 0}.know .aside{margin-top:10px;font-size:.92em;opacity:.8}
 .f label small,.f legend small{display:block;font-size:.78em;opacity:.7;font-weight:400;margin-top:2px;letter-spacing:0;text-transform:none}
@@ -758,7 +758,7 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
 </script>
 <script>
 (() => {
-  const sel = '.inv .intro,.where p,.stay .lead,.stay .fine,.replyscene .by,.gpanel small,.inv .pre,.know h3';
+  const sel = '.where p,.stay .lead,.stay .fine,.replyscene .by,.gpanel small,.inv .pre,.know h3';
   const fit = () => { document.querySelectorAll(sel).forEach((e) => {
     e.style.maxWidth = ''; e.style.marginLeft = e.style.marginRight = 'auto'; const full = e.getBoundingClientRect().width; if (!full) return;
     const h = e.getBoundingClientRect().height, lh = parseFloat(getComputedStyle(e).lineHeight) || 20; if (h < lh * 1.6) return;
@@ -766,13 +766,17 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
     for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; e.style.maxWidth = m + 'px'; if (e.getBoundingClientRect().height > h + 1) lo = m; else hi = m; }
     e.style.maxWidth = Math.ceil(hi) + 'px'; }); };
   const unscale = () => { const p = document.createElement('div'); p.style.cssText = 'position:absolute;left:-999px;top:0;font:100px/1 serif;height:auto;width:auto;white-space:nowrap;visibility:hidden'; p.textContent = 'M'; document.body.appendChild(p);
-    const z0 = p.getBoundingClientRect().height / 100 || 1; p.remove(); const z = Math.max(.6, Math.min(2.2, z0)); if (Math.abs(z - 1) < .03 && !document.body.dataset.uz) return; document.body.dataset.uz = 1;
+    const z0 = p.getBoundingClientRect().height / 100 || 1; p.remove(); const z = Math.max(.6, Math.min(2.2, z0)); if (Math.abs(z - 1) < .03 && !document.body.dataset.uz) return; document.body.dataset.uz = 1; document.body.dataset.z = z;
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), seen = new Set(); let n;
     while ((n = w.nextNode())) { const e = n.parentElement; if (!e || seen.has(e) || !n.nodeValue.trim() || /^(SCRIPT|STYLE)$/.test(e.tagName)) continue; seen.add(e); }
     const list = [...seen].map((e) => [e, e.dataset.fs0 || (e.dataset.fs0 = parseFloat(getComputedStyle(e).fontSize))]); list.forEach(([e, f]) => { if (f) e.style.fontSize = (f / z).toFixed(2) + 'px'; });
     document.querySelectorAll('input,textarea,select,button').forEach((e) => { const f = e.dataset.fs0 || (e.dataset.fs0 = parseFloat(getComputedStyle(e).fontSize)); if (f) e.style.fontSize = (f / z).toFixed(2) + 'px'; }); };
   try { unscale(); } catch (e) {}
-  let t = 0, lw = innerWidth; const go = () => { clearTimeout(t); t = setTimeout(fit, 60); };
+  const fill = () => { const e = document.querySelector('.inv .intro'); if (!e) return; const z = +document.body.dataset.z || 1, base = (document.documentElement.lang === 'en' ? 17 : 16) / z;
+    const last = () => { const r = document.createRange(); r.selectNodeContents(e); const rows = {}; for (const q of r.getClientRects()) { if (q.width < 1) continue; const k = Math.round(q.top / 6); rows[k] = (rows[k] || 0) + q.width; } const ks = Object.keys(rows).map(Number).sort((a, b) => a - b); return ks.length ? rows[ks[ks.length - 1]] / e.clientWidth : 1; };
+    let best = base, bs = -1; for (let f = base; f >= base * .8; f -= .25 / z) { e.style.fontSize = f.toFixed(2) + 'px'; e.querySelectorAll('span').forEach((x) => x.style.fontSize = 'inherit'); const v = last(); if (v > bs) { bs = v; best = f; } if (v > .86) break; }
+    e.style.fontSize = best.toFixed(2) + 'px'; };
+  let t = 0, lw = innerWidth; const go = () => { clearTimeout(t); t = setTimeout(() => { fit(); try { fill(); } catch (e) {} }, 60); };
   addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; try { unscale(); } catch (e) {} go(); } }); new MutationObserver(go).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go); addEventListener('load', go); go();
 })();
