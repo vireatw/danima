@@ -790,11 +790,12 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
     const ctl = [...document.querySelectorAll('input,textarea,select,button')]; [...seen, ...ctl].forEach((e) => { e.style.fontSize = ''; }); const list = [...seen].map((e) => [e, parseFloat(getComputedStyle(e).fontSize)]); list.forEach(([e, f]) => { if (f) e.style.fontSize = (f / (f >= 24 || e.closest('h1,h2,.lbl') ? zz : z)).toFixed(2) + 'px'; });
     const cl = ctl.filter((e) => !seen.has(e)).map((e) => [e, parseFloat(getComputedStyle(e).fontSize)]); cl.forEach(([e, f]) => { if (f) e.style.fontSize = (f / (f >= 24 ? zz : z)).toFixed(2) + 'px'; }); };
   try { unscale(); } catch (e) {}
+  const evenPic = () => { const p = document.querySelector('.invpic'), c = document.getElementById('top'); if (!p || !c) return; p.style.setProperty('margin-top', '0px', 'important'); const cr = c.getBoundingClientRect(), pr = p.getBoundingClientRect(); p.style.setProperty('margin-top', Math.round((pr.left - cr.left) - (pr.top - cr.top)) + 'px', 'important'); };
   const fill = () => { const e = document.querySelector('.inv .intro'); if (!e) return; const z = +document.body.dataset.z || 1, base = (document.documentElement.lang === 'en' ? 17 : 16) / z;
     const last = () => { const r = document.createRange(); r.selectNodeContents(e); const rows = {}; for (const q of r.getClientRects()) { if (q.width < 1) continue; const k = Math.round(q.top / 6); rows[k] = (rows[k] || 0) + q.width; } const ks = Object.keys(rows).map(Number).sort((a, b) => a - b); return ks.length ? rows[ks[ks.length - 1]] / e.clientWidth : 1; };
     let best = base, bs = -1; for (let f = base; f >= base * .8; f -= .25 / z) { e.style.fontSize = f.toFixed(2) + 'px'; e.querySelectorAll('span').forEach((x) => x.style.fontSize = 'inherit'); const v = last(); if (v > bs) { bs = v; best = f; } if (v > .86) break; }
     e.style.fontSize = best.toFixed(2) + 'px'; };
-  let t = 0, lw = innerWidth; const go = (ev) => { clearTimeout(t); t = setTimeout(() => { fit(); try { fill(); } catch (e) {} }, 60); };
+  let t = 0, lw = innerWidth; const go = (ev) => { clearTimeout(t); t = setTimeout(() => { fit(); try { evenPic(); fill(); } catch (e) {} }, 60); };
   addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; try { unscale(); } catch (e) {} go(); } }); new MutationObserver(() => { try { unscale(); } catch (e) {} go(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go); addEventListener('load', go); go();
 })();
