@@ -192,6 +192,11 @@ html[lang=en] .know p,html[lang=en] .know li{text-align:left!important;text-alig
 #schedule .gpanel{margin-top:calc(-27vw - 66px);background:linear-gradient(rgba(20,12,7,0),rgba(20,12,7,.38) 26%,rgba(20,12,7,.72) 52%,#140c07 72%)}
 @media (min-aspect-ratio:7/10){#schedule .gpanel{margin:-170px 0 0;max-width:none;padding:14px max(16px,calc(50% - 300px)) 18px;background:linear-gradient(rgba(20,12,7,0),rgba(20,12,7,.38) 26%,rgba(20,12,7,.72) 52%,#140c07 72%)}}
 </style>
+<style>
+.vines.v2>.xg{position:absolute;right:3px;bottom:55px;width:27px;height:auto;transform-origin:50% 4%;animation:xgsway 5.2s ease-in-out -2s infinite alternate}
+@keyframes xgsway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.vines.v2>.xg{animation:none}}
+</style>
 </head>
 <body class="locked">
 
@@ -663,7 +668,7 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
     setTimeout(() => { document.body.classList.remove('locked'); env.setAttribute('aria-hidden', 'true'); }, 3500);
   };
   const envv = document.getElementById('envv');
-  { const hv = document.querySelector('header.hero .vines'), tp = document.getElementById('top'); if (hv && tp) { const c = hv.cloneNode(true); c.classList.add('v2'); tp.insertBefore(c, tp.firstChild); } }
+  { const hv = document.querySelector('header.hero .vines'), tp = document.getElementById('top'); if (hv && tp) { const c = hv.cloneNode(true); c.classList.add('v2'); const xg = document.createElement('img'); xg.className = 'xg'; xg.alt = ''; xg.src = 'img/v-br-1.webp'; c.appendChild(xg); tp.insertBefore(c, tp.firstChild); } }
   root.classList.add('sealed');
   const wideScreen = matchMedia('(min-aspect-ratio: 1/1)').matches;
   let vsrc = '';
