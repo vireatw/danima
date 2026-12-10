@@ -2,7 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta id="vp" name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(()=>{const m=document.getElementById('vp'),f=()=>{const w=Math.min(screen.width,screen.height),p=screen.height>=screen.width||matchMedia('(orientation:portrait)').matches;m.setAttribute('content',w<=500&&p?'width=390, viewport-fit=cover':'width=device-width, initial-scale=1, viewport-fit=cover')};f();addEventListener('orientationchange',()=>setTimeout(f,60))})();</script>
 <meta name="theme-color" id="tc" content="#79151a">
 <link rel="preload" as="image" href="img/envelope5.webp" fetchpriority="high" media="(max-aspect-ratio: 999/1000)">
 <link rel="preload" as="image" href="img/envelope-wide2.webp" fetchpriority="high" media="(min-aspect-ratio: 1/1)">
@@ -59,6 +60,7 @@ a{color:inherit}
 .vinecard{background:url(img/card-top.webp) top/100% auto no-repeat,url(img/card-bottom.webp) bottom/100% auto no-repeat,url(img/card-mid.webp) top/100% auto repeat-y,#efe4d0}
 .oil{display:block;width:100%;height:auto;background:#d9cfc0}
 .emb{position:absolute;width:min(36%,210px);pointer-events:none}.emb.tl{top:6px;left:6px}.emb.tr{top:6px;right:6px}.emb.bl{bottom:6px;left:6px}.emb.br{bottom:6px;right:6px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </style>
 <style>#nl-badge-frame{display:none!important}</style>
 <style>
@@ -123,7 +125,7 @@ html[lang=zh-Hant] .know p,html[lang=zh-Hant] .know li{line-break:strict}
 .where .venue,.where .addr,.where h2,.where a{text-align:center;text-align-last:auto}
 .inv .intro{max-width:21em}html[lang=zh-Hant] .inv .intro{max-width:17em}
 
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media (min-width:700px){.invpic{margin-top:-22px!important}}.invpic{margin:4px auto 0;max-width:420px;box-shadow:0 10px 28px rgba(60,40,20,.22)}.invpic img{display:block;width:100%;height:auto}.invpic{position:relative}.invpic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}.invpic video.on{opacity:1}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media (min-width:700px){.invpic{margin-top:-64px!important}}.invpic{margin:-48px auto 0;width:58%;max-width:340px;box-shadow:0 10px 28px rgba(60,40,20,.22)}.invpic img{display:block;width:100%;height:auto}.invpic{position:relative}.invpic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}.invpic video.on{opacity:1}
 .inv .intro{margin:26px auto 0;max-width:30em;font-size:17px;line-height:1.75;color:var(--soft);text-wrap:pretty}html[lang=zh-Hant] .inv .intro{font-size:16px;letter-spacing:.04em}
 .know ul.dl{margin:8px 0 0;padding-left:1.2em;text-align:left}.know ul.dl li{margin:4px 0}.know .aside{margin-top:10px;font-size:.92em;opacity:.8}
 .f label small,.f legend small{display:block;font-size:.78em;opacity:.7;font-weight:400;margin-top:2px;letter-spacing:0;text-transform:none}
@@ -758,8 +760,15 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
     let lo = full * 0.45, hi = full;
     for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; e.style.maxWidth = m + 'px'; if (e.getBoundingClientRect().height > h + 1) lo = m; else hi = m; }
     e.style.maxWidth = Math.ceil(hi) + 'px'; }); };
+  const unscale = () => { const p = document.createElement('div'); p.style.cssText = 'position:absolute;left:-999px;top:0;font:100px/1 serif;height:auto;width:auto;white-space:nowrap;visibility:hidden'; p.textContent = 'M'; document.body.appendChild(p);
+    const z0 = p.getBoundingClientRect().height / 100 || 1; p.remove(); const z = Math.max(.6, Math.min(2.2, z0)); if (Math.abs(z - 1) < .03 && !document.body.dataset.uz) return; document.body.dataset.uz = 1;
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), seen = new Set(); let n;
+    while ((n = w.nextNode())) { const e = n.parentElement; if (!e || seen.has(e) || !n.nodeValue.trim() || /^(SCRIPT|STYLE)$/.test(e.tagName)) continue; seen.add(e); }
+    const list = [...seen].map((e) => [e, e.dataset.fs0 || (e.dataset.fs0 = parseFloat(getComputedStyle(e).fontSize))]); list.forEach(([e, f]) => { if (f) e.style.fontSize = (f / z).toFixed(2) + 'px'; });
+    document.querySelectorAll('input,textarea,select,button').forEach((e) => { const f = e.dataset.fs0 || (e.dataset.fs0 = parseFloat(getComputedStyle(e).fontSize)); if (f) e.style.fontSize = (f / z).toFixed(2) + 'px'; }); };
+  try { unscale(); } catch (e) {}
   let t = 0, lw = innerWidth; const go = () => { clearTimeout(t); t = setTimeout(fit, 60); };
-  addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; go(); } }); new MutationObserver(go).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; try { unscale(); } catch (e) {} go(); } }); new MutationObserver(go).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go); addEventListener('load', go); go();
 })();
 </script>
