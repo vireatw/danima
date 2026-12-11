@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//danima.online//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wedding-20270624@danima.online
+DTSTAMP:20261211T000000Z
+DTSTART:20270625T010000Z
+DTEND:20270625T060000Z
+SUMMARY:Danny & Ima's Wedding
+LOCATION:V. Sattui Winery\, 1111 White Lane\, St. Helena\, CA 94574\, USA
+DESCRIPTION:Danny & Ima's wedding at V. Sattui Winery\, 6:00–11:00 PM (Pacific Time).\nDetails and RSVP: https://danima.online
+URL:https://danima.online
+END:VEVENT
+END:VCALENDAR
