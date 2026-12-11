@@ -267,6 +267,16 @@ html[lang=zh-Hant] .inv .when{font-weight:400;-webkit-text-stroke:.3px currentCo
 .inv .cal svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;flex:none}
 html[lang=zh-Hant] .inv .cal{font-size:15px;letter-spacing:.08em}
 </style>
+<style>
+.inv .cal{position:relative;padding:10px 22px;border:0;border-radius:24px;color:#4a2a26;
+background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,251,238,.28) 45%,rgba(255,255,255,.5));
+box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(150,118,70,.22),inset 0 0 0 1px rgba(255,255,255,.55),0 0 0 1px rgba(178,146,76,.32),0 8px 18px -8px rgba(70,45,25,.45),0 2px 4px rgba(70,45,25,.12);
+transition:transform .15s,box-shadow .2s}
+.inv .cal::before{content:"";position:absolute;left:3px;right:3px;top:2px;height:52%;border-radius:22px 22px 14px 14px/20px 20px 10px 10px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0));pointer-events:none}
+.inv .cal>*{position:relative}
+.inv .cal:hover{background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,251,238,.4) 45%,rgba(255,255,255,.62))}
+.inv .cal:active{transform:scale(.97);background:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,251,238,.22) 45%,rgba(255,255,255,.4))}
+</style>
 </head>
 <body class="locked">
 
