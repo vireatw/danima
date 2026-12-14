@@ -958,7 +958,7 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
         const map = { name: 393170798, contact: 1798263595, attending: 1596395310, guests: 782513838, guest_names: 986194629, dietary: 678527079, message: 220419384 };
         const body = new URLSearchParams();
         const no = /^No/.test((fd.get('attending') || '').toString()); for (const k in map) body.append('entry.' + map[k], (no && (k === 'guests' || k === 'guest_names') ? (k === 'guests' ? '0' : '') : (fd.get(k) || (k === 'contact' || k === 'dietary' ? '-' : ''))).toString());
-        await fetch('https://docs.google.com/forms/d/e/1FAIpQLSeBXCKKo3MQ13XZp7-W5xVYdHLlhtLHcYitqQtyjJpcZLaPRA/formResponse', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
+        await fetch('https://docs.google.com/forms/d/e/1FAIpQLSeBXCKKo3MQ13XZp7-W5xVYdHLlhtLHcYitqQtyjJpcZLaPRA/formResponse', { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
       }
       form.classList.add('hide'); done.classList.remove('hide');
       done.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1092,7 +1092,7 @@ var n=f.elements.name.value.trim(),c=f.elements.contact.value.trim(),q=f.element
 if(!n||!c||!q){m.textContent=zh()?'請填寫姓名、聯絡方式與問題。':'Please fill in your name, contact and question.';return}
 if(f.elements.website.value){f.hidden=true;d.hidden=false;return}
 sb.disabled=true;var b=new URLSearchParams();b.append('entry.393170798',n);b.append('entry.1798263595',c);b.append('entry.1596395310','QUESTION 提問');b.append('entry.782513838','');b.append('entry.986194629','');b.append('entry.678527079','-');b.append('entry.220419384',q);
-fetch('https://docs.google.com/forms/d/e/1FAIpQLSeBXCKKo3MQ13XZp7-W5xVYdHLlhtLHcYitqQtyjJpcZLaPRA/formResponse',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString()}).then(function(){f.reset();f.hidden=true;d.hidden=false}).catch(function(){m.textContent=zh()?'訊息沒有送出。請檢查網路後再試一次。':'Your message was not sent. Check your connection and try again.'}).then(function(){sb.disabled=false})});
+fetch('https://docs.google.com/forms/d/e/1FAIpQLSeBXCKKo3MQ13XZp7-W5xVYdHLlhtLHcYitqQtyjJpcZLaPRA/formResponse',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString()}).then(function(){f.reset();f.hidden=true;d.hidden=false}).catch(function(){m.textContent=zh()?'訊息沒有送出。請檢查網路後再試一次。':'Your message was not sent. Check your connection and try again.'}).then(function(){sb.disabled=false})});
 })();
 </script>
 </body>
