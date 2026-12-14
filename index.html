@@ -368,6 +368,9 @@ html[lang=zh-Hant] .know h3{-webkit-text-stroke-width:.5px}
 <style>
 #rsvp .send,.send{border-radius:27px;overflow:hidden;box-shadow:0 10px 18px -10px rgba(60,10,20,.65),inset 0 1px 0 rgba(255,255,255,.18)}
 </style>
+<style>
+#rsvp textarea,.cu textarea{min-height:130px;overflow-y:hidden;resize:none}
+</style>
 </head>
 <body class="locked">
 
@@ -1094,6 +1097,10 @@ if(f.elements.website.value){f.hidden=true;d.hidden=false;return}
 sb.disabled=true;var b=new URLSearchParams();b.append('entry.393170798',n);b.append('entry.1798263595',c);b.append('entry.1596395310','QUESTION 提問');b.append('entry.782513838','');b.append('entry.986194629','');b.append('entry.678527079','-');b.append('entry.220419384',q);
 fetch('https://docs.google.com/forms/d/e/1FAIpQLSeBXCKKo3MQ13XZp7-W5xVYdHLlhtLHcYitqQtyjJpcZLaPRA/formResponse',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString()}).then(function(){f.reset();f.hidden=true;d.hidden=false}).catch(function(){m.textContent=zh()?'訊息沒有送出。請檢查網路後再試一次。':'Your message was not sent. Check your connection and try again.'}).then(function(){sb.disabled=false})});
 })();
+</script>
+<script>
+(function(){var fit=function(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
+document.querySelectorAll('#rsvp textarea,.cu textarea').forEach(function(t){t.addEventListener('input',function(){fit(t)});t.form&&t.form.addEventListener('reset',function(){setTimeout(function(){fit(t)},0)});fit(t)});})();
 </script>
 </body>
 </html>
