@@ -148,6 +148,20 @@
    "addr": "2230 Madison St, Yountville, CA"
   },
   {
+   "name": "North Block Hotel",
+   "town": "Yountville",
+   "q": "North Block Hotel Yountville",
+   "km": 12.2,
+   "walk": 152,
+   "drive": 11,
+   "tel": "707-944-8080",
+   "p1": 1233,
+   "s1": "ok",
+   "p2": 1256,
+   "s2": "ok",
+   "addr": "6757 Washington St, Yountville, CA"
+  },
+  {
    "name": "Vintage House (The Estate Yountville)",
    "town": "Yountville",
    "q": "Vintage House Yountville",
@@ -343,6 +357,20 @@
    "p2": 509,
    "s2": "ok",
    "addr": "1205 Hillview Ln, Napa, CA"
+  },
+  {
+   "name": "Hotel Indigo Napa Valley",
+   "town": "Napa",
+   "q": "Hotel Indigo Napa Valley",
+   "km": 20.9,
+   "walk": 260,
+   "drive": 18,
+   "tel": "707-253-9300",
+   "p1": 268,
+   "s1": "ok",
+   "p2": 353,
+   "s2": "ok",
+   "addr": "4195 Solano Ave, Napa, CA"
   },
   {
    "name": "Hilton Garden Inn Napa",
