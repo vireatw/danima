@@ -392,6 +392,7 @@ header.hero{background-color:transparent}
 .stay .hp .of{margin-top:3px;font-size:14.5px}
 .stay .hp .of code{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:6px;background:rgba(86,20,34,.09);color:var(--ox);font:600 13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em;user-select:all;-webkit-user-select:all}
 .stay .hp .tl{font-size:14px}
+.stay .hp .tl .sp{margin:0 8px;opacity:.5}
 .stay .hp .tl a{color:var(--ox);text-decoration:underline;text-decoration-color:rgba(86,20,34,.35);text-underline-offset:3px}
 html[lang=zh-Hant] .stay .hp .hpn,html[lang=zh-Hant] .stay .hp .hr{letter-spacing:.02em}
 html[lang=en] .stay .hp .hpn,html[lang=en] .stay .hp .hr{font-style:normal}
@@ -1151,7 +1152,7 @@ function draw(d){
    x.s2==='full'?'<span class="no">'+b('No 2-night availability found','查無兩晚空房')+'</span>':
    x.s2==='min3'?'<span class="no">'+b('3-night minimum','需連住 3 晚')+'</span>':b('Call to check','請洽飯店確認');
   var o=x.offer?'<div class="of">'+b('V. Sattui offer: '+e(x.offer.en),'V. Sattui 優惠：'+e(x.offer.zh))+(x.offer.code?' '+b('· Code','· 代碼')+'<code>'+e(x.offer.code)+'</code>':'')+'</div>':'';
-  h+='<div class="hr"><div class="ht"><b>'+e(x.name)+'</b>'+p+'</div><div class="hd">'+w+dr+' · '+x.km+' km</div><div class="av">'+b('June 24–25 (2 nights): ','6/24–25 兩晚：')+a+'</div>'+o+'<div class="tl"><a href="tel:+1'+x.tel.replace(/\D/g,'')+'">'+x.tel+'</a></div></div>';
+  h+='<div class="hr"><div class="ht"><b>'+e(x.name)+'</b>'+p+'</div><div class="hd">'+w+dr+' · '+x.km+' km</div><div class="av">'+b('June 24–25 (2 nights): ','6/24–25 兩晚：')+a+'</div>'+o+'<div class="tl"><a href="tel:+1'+x.tel.replace(/\D/g,'')+'">'+x.tel+'</a>'+(x.addr?'<span class="sp">·</span><a href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(x.name.replace(/ \(.*\)/,'')+', '+x.addr)+'" target="_blank" rel="noopener">'+b('Google Maps','Google 地圖')+'</a>':'')+'</div></div>';
  });
  L.innerHTML=h;
 }

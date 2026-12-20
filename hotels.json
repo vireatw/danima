@@ -18,7 +18,8 @@
     "en": "20% Sun–Thu, 15% Fri–Sat",
     "zh": "週日至週四 20%，週五六 15%",
     "code": "VSATTUI"
-   }
+   },
+   "addr": "1 Main St, St. Helena, CA"
   },
   {
    "name": "El Bonita Motel",
@@ -31,7 +32,8 @@
    "p1": 241,
    "s1": "ok",
    "p2": null,
-   "s2": "full"
+   "s2": "full",
+   "addr": "195 Main St, St. Helena, CA"
   },
   {
    "name": "Vineyard Country Inn",
@@ -44,7 +46,8 @@
    "p1": null,
    "s1": "call",
    "p2": null,
-   "s2": "call"
+   "s2": "call",
+   "addr": "201 Main St, St. Helena, CA"
   },
   {
    "name": "Southbridge Napa Valley",
@@ -57,7 +60,8 @@
    "p1": 558,
    "s1": "ok",
    "p2": null,
-   "s2": "full"
+   "s2": "full",
+   "addr": "1020 Main St, St. Helena, CA"
   },
   {
    "name": "Wydown Hotel",
@@ -75,7 +79,8 @@
     "en": "15% off",
     "zh": "15% 折扣",
     "code": "VSATTUI15"
-   }
+   },
+   "addr": "1424 Main St, St. Helena, CA"
   },
   {
    "name": "Wine Country Inn",
@@ -88,7 +93,8 @@
    "p1": null,
    "s1": "call",
    "p2": null,
-   "s2": "call"
+   "s2": "call",
+   "addr": "1152 Lodi Ln, St. Helena, CA"
   },
   {
    "name": "Rancho Caymus Inn",
@@ -105,7 +111,8 @@
    "offer": {
     "en": "15% off, book by phone",
     "zh": "15% 折扣，請電話訂房"
-   }
+   },
+   "addr": "1140 Rutherford Rd, Rutherford, CA"
   },
   {
    "name": "Auberge du Soleil",
@@ -118,7 +125,8 @@
    "p1": null,
    "s1": "call",
    "p2": null,
-   "s2": "call"
+   "s2": "call",
+   "addr": "180 Rutherford Hill Rd, Rutherford, CA"
   },
   {
    "name": "Napa Valley Lodge",
@@ -136,7 +144,8 @@
     "en": "10% off",
     "zh": "10% 折扣",
     "code": "VS21"
-   }
+   },
+   "addr": "2230 Madison St, Yountville, CA"
   },
   {
    "name": "Vintage House (The Estate Yountville)",
@@ -154,7 +163,8 @@
     "en": "25% Sun–Thu, 15% Fri–Sat",
     "zh": "週日至週四 25%，週五六 15%",
     "code": "WINEPARTNER26"
-   }
+   },
+   "addr": "6541 Washington St, Yountville, CA"
   },
   {
    "name": "Napa Valley Railway Inn",
@@ -167,7 +177,8 @@
    "p1": 316,
    "s1": "ok",
    "p2": 431,
-   "s2": "ok"
+   "s2": "ok",
+   "addr": "6523 Washington St, Yountville, CA"
   },
   {
    "name": "Bardessono",
@@ -180,7 +191,8 @@
    "p1": 1742,
    "s1": "ok",
    "p2": 1693,
-   "s2": "ok"
+   "s2": "ok",
+   "addr": "6526 Yount St, Yountville, CA"
   },
   {
    "name": "Hotel Yountville",
@@ -193,7 +205,8 @@
    "p1": 960,
    "s1": "ok",
    "p2": 1028,
-   "s2": "ok"
+   "s2": "ok",
+   "addr": "6462 Washington St, Yountville, CA"
   },
   {
    "name": "Hotel Villagio (The Estate Yountville)",
@@ -211,7 +224,8 @@
     "en": "25% Sun–Thu, 15% Fri–Sat",
     "zh": "週日至週四 25%，週五六 15%",
     "code": "WINEPARTNER26"
-   }
+   },
+   "addr": "6481 Washington St, Yountville, CA"
   },
   {
    "name": "The Bergson",
@@ -224,7 +238,8 @@
    "p1": 185,
    "s1": "ok",
    "p2": 330,
-   "s2": "ok"
+   "s2": "ok",
+   "addr": "1010 Foothill Blvd, Calistoga, CA"
   },
   {
    "name": "Mount View Hotel & Spa",
@@ -242,7 +257,8 @@
     "en": "15% off",
     "zh": "15% 折扣",
     "code": "WineClubMember"
-   }
+   },
+   "addr": "1457 Lincoln Ave, Calistoga, CA"
   },
   {
    "name": "Solage Calistoga",
@@ -255,7 +271,8 @@
    "p1": 1432,
    "s1": "ok",
    "p2": 1463,
-   "s2": "ok"
+   "s2": "ok",
+   "addr": "755 Silverado Trail, Calistoga, CA"
   },
   {
    "name": "Dr. Wilkinson's Backyard Resort",
@@ -268,7 +285,8 @@
    "p1": 397,
    "s1": "ok",
    "p2": 520,
-   "s2": "ok"
+   "s2": "ok",
+   "addr": "1507 Lincoln Ave, Calistoga, CA"
   },
   {
    "name": "Best Western Plus Stevenson Manor",
@@ -281,7 +299,8 @@
    "p1": 191,
    "s1": "ok",
    "p2": 333,
-   "s2": "ok"
+   "s2": "ok",
+   "addr": "1830 Lincoln Ave, Calistoga, CA"
   },
   {
    "name": "Calistoga Motor Lodge & Spa",
@@ -294,7 +313,8 @@
    "p1": 386,
    "s1": "ok",
    "p2": 531,
-   "s2": "ok"
+   "s2": "ok",
+   "addr": "1880 Lincoln Ave, Calistoga, CA"
   },
   {
    "name": "UpValley Inn & Hot Springs",
@@ -307,7 +327,8 @@
    "p1": 264,
    "s1": "ok",
    "p2": 369,
-   "s2": "ok"
+   "s2": "ok",
+   "addr": "1865 Lincoln Ave, Calistoga, CA"
   },
   {
    "name": "The Setting Inn Napa Valley",
@@ -320,7 +341,8 @@
    "p1": 462,
    "s1": "ok",
    "p2": 521,
-   "s2": "ok"
+   "s2": "ok",
+   "addr": "1205 Hillview Ln, Napa, CA"
   },
   {
    "name": "Hilton Garden Inn Napa",
@@ -337,7 +359,8 @@
    "offer": {
     "en": "Up to 20% off, no code needed",
     "zh": "最高 20% 折扣，免代碼"
-   }
+   },
+   "addr": "3585 Solano Ave, Napa, CA"
   },
   {
    "name": "Napa Valley Marriott Hotel & Spa",
@@ -355,7 +378,8 @@
     "en": "15% off",
     "zh": "15% 折扣",
     "code": "WNH"
-   }
+   },
+   "addr": "3425 Solano Ave, Napa, CA"
   },
   {
    "name": "Elm House Inn",
@@ -368,7 +392,8 @@
    "p1": 186,
    "s1": "ok",
    "p2": 266,
-   "s2": "ok"
+   "s2": "ok",
+   "addr": "800 California Blvd, Napa, CA"
   },
   {
    "name": "Casa Mani Resort Napa Valley",
@@ -381,7 +406,8 @@
    "p1": 610,
    "s1": "ok",
    "p2": 706,
-   "s2": "ok"
+   "s2": "ok",
+   "addr": "1075 California Blvd, Napa, CA"
   },
   {
    "name": "Andaz Napa",
@@ -399,7 +425,8 @@
     "en": "20% off",
     "zh": "20% 折扣",
     "code": "168457"
-   }
+   },
+   "addr": "1450 First St, Napa, CA"
   },
   {
    "name": "Archer Hotel Napa",
@@ -416,7 +443,8 @@
    "offer": {
     "en": "20% off, no code needed",
     "zh": "20% 折扣，免代碼"
-   }
+   },
+   "addr": "1230 First St, Napa, CA"
   },
   {
    "name": "River Terrace Inn",
@@ -434,7 +462,8 @@
     "en": "20% off (online)",
     "zh": "20% 折扣（官網訂房）",
     "code": "PREFFERED"
-   }
+   },
+   "addr": "1600 Soscol Ave, Napa, CA"
   },
   {
    "name": "Napa Valley Hotel & Suites",
@@ -447,7 +476,8 @@
    "p1": null,
    "s1": "call",
    "p2": null,
-   "s2": "call"
+   "s2": "call",
+   "addr": "853 Coombs St, Napa, CA"
   },
   {
    "name": "R Inn Napa",
@@ -460,7 +490,8 @@
    "p1": 298,
    "s1": "ok",
    "p2": 357,
-   "s2": "ok"
+   "s2": "ok",
+   "addr": "623 Coombs St, Napa, CA"
   },
   {
    "name": "Napa River Inn",
@@ -478,7 +509,8 @@
     "en": "15% weekdays, 10% weekends",
     "zh": "平日 15%，週末 10%",
     "code": "vsattui"
-   }
+   },
+   "addr": "500 Main St, Napa, CA"
   },
   {
    "name": "Westin Verasa Napa",
@@ -491,7 +523,8 @@
    "p1": 574,
    "s1": "ok",
    "p2": 680,
-   "s2": "ok"
+   "s2": "ok",
+   "addr": "1314 McKinstry St, Napa, CA"
   },
   {
    "name": "Hampton Inn & Suites Napa",
@@ -504,7 +537,8 @@
    "p1": 255,
    "s1": "ok",
    "p2": 302,
-   "s2": "ok"
+   "s2": "ok",
+   "addr": "945 Hartle Ct, Napa, CA"
   },
   {
    "name": "Hawthorn Suites Napa Valley",
@@ -517,7 +551,8 @@
    "p1": 162,
    "s1": "ok",
    "p2": 193,
-   "s2": "ok"
+   "s2": "ok",
+   "addr": "314 Soscol Ave, Napa, CA"
   },
   {
    "name": "The Meritage Resort & Spa",
@@ -535,7 +570,8 @@
     "en": "20% off",
     "zh": "20% 折扣",
     "code": "SATTUI"
-   }
+   },
+   "addr": "875 Bordeaux Way, Napa, CA"
   },
   {
    "name": "SpringHill Suites Napa Valley",
@@ -548,7 +584,8 @@
    "p1": 415,
    "s1": "ok",
    "p2": 435,
-   "s2": "ok"
+   "s2": "ok",
+   "addr": "101 Gateway Rd E, Napa, CA"
   }
  ]
 }
