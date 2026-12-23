@@ -426,7 +426,6 @@ html[lang=zh-Hant] .hso button{font-size:15px;letter-spacing:.04em}
 .cu[hidden]{opacity:0;pointer-events:none}.cu[hidden] .cuc{translate:0 22px;scale:.97}
 @starting-style{.cu:not([hidden]){opacity:0}.cu:not([hidden]) .cuc{translate:0 22px;scale:.97}}
 .joy{position:fixed;z-index:190;width:11px;height:14px;margin:-7px;border-radius:80% 10% 80% 30%;pointer-events:none}
-::view-transition-old(root){animation:none}::view-transition-new(root){animation:none;mix-blend-mode:normal}
 </style>
 </head>
 <body class="locked">
@@ -1138,7 +1137,7 @@ footer p{margin:2px 0 0;font:italic 400 18px "Cormorant Garamond",serif;color:#f
     const vr = v2.getBoundingClientRect(), ox = cr.left - vr.left, oy = cr.top - vr.top, x1 = ox.toFixed(1) + 'px', x2 = (ox + cw).toFixed(1) + 'px', y1 = (oy + y0).toFixed(1) + 'px', y2 = (oy + yb).toFixed(1) + 'px';
     const cp = `polygon(evenodd, -400px -400px, calc(100% + 400px) -400px, calc(100% + 400px) calc(100% + 400px), -400px calc(100% + 400px), -400px -400px, ${x1} ${y1}, ${x2} ${y1}, ${x2} ${y2}, ${x1} ${y2}, ${x1} ${y1})`; v2.style.clipPath = cp; v2.style.webkitClipPath = cp; };
   const trimSoon = () => { [200, 1200, 3000, 6000].forEach((d) => setTimeout(() => { try { trim(); } catch (e) {} }, d)); }; addEventListener('load', trimSoon); trimSoon(); { let tt = 0; document.addEventListener('load', (ev) => { const x = ev.target; if (x && x.closest && x.closest('.vines')) { clearTimeout(tt); tt = setTimeout(() => { try { trim(); } catch (e) {} }, 250); } }, true); }
-  let t = 0, lw = innerWidth; const go = (ev) => { clearTimeout(t); t = setTimeout(() => { fit(); try { evenPic(); if (document.documentElement.lang !== 'en') fill(); tight(); } catch (e) {} try { const h = document.querySelector('header.hero'), l = h.querySelector('.lbl'), v = h.querySelector('.vines'); v.style.setProperty('--vs', Math.max(0, Math.round(h.offsetHeight + 64 - (l.offsetTop + l.offsetHeight) - 188)) + 'px'); } catch (e) {} trimSoon(); }, 60); };
+  let t = 0, lw = innerWidth; const go = (ev) => { clearTimeout(t); t = setTimeout(() => { fit(); try { evenPic(); if (document.documentElement.lang !== 'en') fill(); tight(); } catch (e) {} try { const h = document.querySelector('header.hero'), l = h.querySelector('.lbl'), v = h.querySelector('.vines'); v.style.setProperty('--vs', Math.max(0, Math.round(h.offsetHeight + 64 - (l.offsetTop + l.offsetHeight) - 188)) + 'px'); } catch (e) {} trimSoon(); dispatchEvent(new Event('refit')); }, 60); };
   addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; try { unscale(); } catch (e) {} go(); } }); new MutationObserver(() => { try { unscale(); } catch (e) {} go(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go); addEventListener('load', go); go(); [2500, 6000].forEach((d) => setTimeout(go, d));
 })();
@@ -1234,10 +1233,17 @@ window.mvRoll=function(c,v){var k=c.querySelectorAll('.rd');
   n.textContent=v[i];var g=document.createElement('em');g.setAttribute('aria-hidden','true');g.textContent=o;n.appendChild(g);
   g.animate([{transform:'none',opacity:1},{transform:'translateY(-45%)',opacity:0}],{duration:320,easing:E,fill:'forwards'}).onfinish=(function(g){return function(){g.remove()}})(g);
   n.animate([{transform:'translateY(38%)',opacity:.2},{transform:'none',opacity:1}],{duration:320,easing:E})}};
-/* language switch opens from the button */
-window.mvLang=function(sw){if(!can()||!document.startViewTransition)return sw();
- var r=$('lang').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
- var t=document.startViewTransition(sw);t.ready.then(function(){document.documentElement.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},{duration:620,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})}).catch(function(){})};
+/* language switch: only the words fade, nothing else is redrawn */
+var LP=null;
+window.mvLang=function(sw){if(!can())return sw();if(LP){LP();return}
+ var seen=function(q){return [].filter.call(document.querySelectorAll(q),function(x){if(x.parentElement.closest('.en,.zh'))return false;var r=x.getBoundingClientRect();return r.width&&r.bottom>-40&&r.top<innerHeight+120})};
+ var out=seen('.en,.zh').map(function(x){return x.animate([{offset:1,opacity:0}],{duration:130,easing:'ease-out',fill:'forwards'})}),tm;
+ LP=function(){clearTimeout(tm);LP=null;hold();sw();out.forEach(function(a){a.cancel()});
+  seen('.en,.zh').forEach(function(x){x.animate([{offset:0,opacity:0}],{duration:260,delay:90,easing:'ease-out',fill:'backwards'})})};
+ tm=setTimeout(function(){if(LP)LP()},130)};
+/* keep the reader's place when the text gets longer or shorter */
+var hold=function(){if(scrollY<5)return;var x=document.elementsFromPoint(innerWidth/2,innerHeight*.4).filter(function(e){return !e.closest('.snd,.lang,.lsw,.mq,.cu,#env')})[0];if(!x)return;var q=x.closest('.en,.zh');if(q)x=q.parentElement;var y=x.getBoundingClientRect().top,
+ fix=function(){var d=x.getBoundingClientRect().top-y;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'})};Promise.resolve().then(function(){requestAnimationFrame(fix)});addEventListener('refit',fix,{once:true})};
 /* smooth open and close, reversible halfway */
 var size=function(el,to,end){var from=el.getBoundingClientRect().height;if(el._a)el._a.cancel();el.style.overflow='hidden';
  var a=el._a=el.animate([{height:from+'px'},{height:to()+'px'}],{duration:380,easing:E});a.onfinish=function(){el._a=null;el.style.overflow='';if(end)end()}};
